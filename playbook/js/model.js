@@ -191,6 +191,8 @@ export function validatePlay(raw) {
         ry: r1(clamp(num(zr.ry, 4), ZONE_LIMITS.min, ZONE_LIMITS.max)),
       };
       route.label = str(rr.label, 10);
+    } else if (rr.label && owner.side === 'D') {
+      route.label = str(rr.label, 10); // a rusher's tag, like "Rush 5"
     }
     seen.add(key);
     play.routes.push(route);

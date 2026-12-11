@@ -21,11 +21,11 @@ test('every library entry builds, stays on the field and renders', () => {
   }
 });
 
-test('playbook has 12 seven-player offense plays and 4 defense patterns', () => {
+test('playbook has 12 seven-player offense plays and 8 defense patterns', () => {
   const off = searchEntries({ collection: 'playbook', category: 'Offense' });
   const def = searchEntries({ collection: 'playbook', category: 'Defense' });
   assert.equal(off.length, 12);
-  assert.equal(def.length, 4);
+  assert.equal(def.length, 8);
   for (const e of off) {
     const p = playFor(e.id);
     assert.deepEqual(p.players.filter((x) => x.side === 'O').map((x) => x.label).sort(), ['C', 'F', 'H', 'Q', 'X', 'Y', 'Z']);

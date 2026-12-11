@@ -162,6 +162,15 @@ function drawRoute(play, route, opts, th, selected, ptsOverride) {
     out += `<circle cx="${f(bx)}" cy="${f(by)}" r="${f(rad)}" fill="${isPrimary ? color : th.badgeFill}" stroke="${color}" stroke-width="${f(0.14 * K)}"/>`;
     out += `<text x="${f(bx)}" y="${f(by + 0.36 * K)}" text-anchor="middle" font-family="${FONT}" font-size="${f(0.95 * K)}" font-weight="700" fill="${isPrimary ? '#ffffff' : th.badgeText}">${route.order}</text>`;
   }
+  if (route.label && player && player.side === 'D') {
+    // a rusher's tag ("Rush 5", "Peel") beside the middle of his line
+    const mid = pts[Math.floor((pts.length - 1) / 2)];
+    const nxt = pts[Math.floor((pts.length - 1) / 2) + 1] || tip;
+    const mx = (mid.x + nxt.x) / 2;
+    const my = (mid.y + nxt.y) / 2;
+    const side = mx >= pts[0].x ? 1 : -1;
+    out += `<text x="${f(mx + side * 0.9 * K)}" y="${f(my + 0.3 * K)}" text-anchor="${side > 0 ? 'start' : 'end'}" font-family="${FONT}" font-size="${f(0.9 * K)}" font-weight="700" fill="${color}" stroke="${th.halo}" stroke-width="${f(0.2 * K)}" style="paint-order:stroke;pointer-events:none">${esc(route.label)}</text>`;
+  }
   if (isHot) {
     // a small HOT tag beside the end of the route (beyond the read badge when there is one)
     const dist = route.order > 0 && opts.order !== false ? 4.4 : 2.1;

@@ -473,9 +473,10 @@ export const ENTRIES = [
 
   // ======================= DIAMOND DAWGS PLAYBOOK: defense =======================
   {
-    id: 'p-d1', num: 1, kind: 'defense', cat: 'Defense', name: 'Cover 3 + middle rusher',
+    id: 'p-d1', num: 1, kind: 'defense', cat: 'Defense', name: 'Bulldog · Cover 3',
     short: 'Three deep thirds, flats on both sides and a hook. F plays the second hook for a 5 count, then rushes.',
     points: [
+      'Call BULLDOG. Rusher: F, from the middle, on the 5 count.',
       'A, B and C take the deep thirds. D and G sit in the flats. E takes the middle hook.',
       'F starts in the other hook spot and takes any shallow cross for the 5 count, then rushes the QB (Rush 5).',
       'After the rush the middle is covered by E only, so E must stay in the middle of the hook area.',
@@ -492,9 +493,10 @@ export const ENTRIES = [
     droutes: [['F', 'pts', { pts: [[-1.5, -4], [-4.5, -8.5]], end: 'arrow', label: 'Rush 5' }]],
   },
   {
-    id: 'p-d2', num: 2, kind: 'defense', cat: 'Defense', name: 'Cover 2 + middle rusher',
+    id: 'p-d2', num: 2, kind: 'defense', cat: 'Defense', name: 'Husky · Cover 2',
     short: 'Two deep halves, two flats and two hooks. F covers the middle for a 5 count, then rushes.',
     points: [
+      'Call HUSKY. Rusher: F, from the middle, on the 5 count.',
       'A and B each take a deep half. C and G sit in the flats. D and E split the hooks.',
       'F starts in the middle hook spot, takes any shallow cross for the 5 count, then rushes (Rush 5).',
       'D and E close in toward the middle once F leaves.',
@@ -512,9 +514,10 @@ export const ENTRIES = [
     droutes: [['F', 'pts', { pts: [[0, -4], [0, -8.5]], end: 'arrow', label: 'Rush 5' }]],
   },
   {
-    id: 'p-d3', num: 3, kind: 'defense', cat: 'Defense', name: 'Quarters + middle rusher',
+    id: 'p-d3', num: 3, kind: 'defense', cat: 'Defense', name: 'Boxer · Quarters',
     short: 'Four deep quarters and two flats. F plays the hook for a 5 count, then rushes. A shot-stopper for deep routes.',
     points: [
+      'Call BOXER. Rusher: F, from the middle, on the 5 count.',
       'A, B, C and D take a quarter each. E and G cover the flats.',
       'F starts in the middle hook spot, then rushes on the 5 count (Rush 5).',
       'If a receiver comes into a deep defender\'s zone, he plays him man to man.',
@@ -530,9 +533,10 @@ export const ENTRIES = [
     droutes: [['F', 'pts', { pts: [[0, -4], [0, -8.5]], end: 'arrow', label: 'Rush 5' }]],
   },
   {
-    id: 'p-d4', num: 4, kind: 'defense', cat: 'Defense', name: 'Man free + rusher',
+    id: 'p-d4', num: 4, kind: 'defense', cat: 'Defense', name: 'Shepherd · Man free',
     short: 'Five defenders play man, F plays deep middle and G rushes after a 5 count.',
     points: [
+      'Call SHEPHERD. Rusher: G, from the short middle, on the 5 count.',
       'A on X, B on Y, C on the back, D on H, E on Z. F is the free safety, deep middle.',
       'G starts as a robber in the short middle, takes any shallow cross for the 5 count, then rushes.',
       'The man defenders stay on their man the whole play; if the man crosses, switch with the next defender.',
@@ -544,9 +548,10 @@ export const ENTRIES = [
     droutes: [['G', 'pts', { pts: [[0, -11.5]], end: 'arrow', label: 'Rush 5' }]],
   },
   {
-    id: 'p-d5', num: 5, kind: 'defense', cat: 'Defense', name: 'Cover 3 + two edge rushers',
+    id: 'p-d5', num: 5, kind: 'defense', cat: 'Defense', name: 'Wolves · 2 edge rush',
     short: 'Three deep thirds and two hooks. Both flat defenders rush off the edges on the 5 count.',
     points: [
+      'Call WOLVES. Rushers: D and G, both edges, on the 5 count.',
       'A, B and C take the deep thirds. E and F take the hooks.',
       'D and G start in the flats, give the offense that look, and both rush on the 5 count (Rush 5).',
       'Rush outside in: take the QB\'s throwing side first and do not let him roll out.',
@@ -565,9 +570,10 @@ export const ENTRIES = [
     ],
   },
   {
-    id: 'p-d6', num: 6, kind: 'defense', cat: 'Defense', name: 'Cover 2 + push and mirror',
+    id: 'p-d6', num: 6, kind: 'defense', cat: 'Defense', name: 'Hounds · push + mirror',
     short: 'Two deep halves and three hooks. Both flat defenders rush on the 5 count: one pushes, one mirrors.',
     points: [
+      'Call HOUNDS. Rushers: G pushes, C mirrors, on the 5 count.',
       'A and B take the deep halves. D, E and F share the hooks.',
       'G (QB\'s throwing side) is the push rusher: attack the QB and force him left.',
       'C is the mirror rusher: stay level with the QB, stay wide and do not let him run, then close in.',
@@ -588,9 +594,10 @@ export const ENTRIES = [
     ],
   },
   {
-    id: 'p-d7', num: 7, kind: 'defense', cat: 'Defense', name: 'Man peel, two rushers',
+    id: 'p-d7', num: 7, kind: 'defense', cat: 'Defense', name: 'Terrier · Man peel',
     short: 'Four defenders play man, F is the free safety. G rushes and C rushes but peels off to cover the back.',
     points: [
+      'Call TERRIER. Rushers: G, and C who peels onto the back.',
       'A on X, B on Y, D on H, E on Z. F is the free safety, deep middle.',
       'G starts as a robber and rushes on the 5 count.',
       'C starts over the back and rushes outside him. If the back runs a route, C peels off and covers him.',
@@ -605,9 +612,10 @@ export const ENTRIES = [
     ],
   },
   {
-    id: 'p-d8', num: 8, kind: 'defense', cat: 'Defense', name: 'Disguised Cover 3',
+    id: 'p-d8', num: 8, kind: 'defense', cat: 'Defense', name: 'Ghost · Disguise',
     short: 'Looks like Cover 2 before the snap. F backs up into the deep middle and G rushes on the 5 count.',
     points: [
+      'Call GHOST. Looks like Cover 2, plays Cover 3. Rusher: G, on the 5 count.',
       'A and B start deep like Cover 2, then take the outside thirds. F starts shallow and backs up into the deep middle third.',
       'C is the flat, D and E take the hooks. G starts in the flat on his side and rushes on the 5 count (Rush 5).',
       'Do not move until the ball is snapped. The QB reads two deep and may throw into the seam.',
@@ -626,9 +634,10 @@ export const ENTRIES = [
     droutes: [['G', 'pts', { pts: [[-3, -5], [-9, -9]], end: 'arrow', label: 'Rush 5' }]],
   },
   {
-    id: 'p-d9', num: 9, kind: 'defense', cat: 'Defense', name: 'Goal line lanes',
+    id: 'p-d9', num: 9, kind: 'defense', cat: 'Defense', name: 'Kennel · Goal line',
     short: 'Four short lanes across the field, two low defenders for the crossers, and a rusher on the 5 count. Built for the last 5 to 10 yards.',
     points: [
+      'Call KENNEL. Rusher: G, from the middle, on the 5 count.',
       'A, B, C and D each own a lane across the field, about 6 yards deep. Do not chase a receiver out of your lane; pass him on.',
       'E and F sit low in the middle, at 2 yards. They take every drag and cross that comes through the middle, from the LOS to the lane line.',
       'The crosser rule: when a receiver leaves your lane, say "Cross!", let him go and sit on the next receiver who enters. Never follow a crosser across two lanes.',

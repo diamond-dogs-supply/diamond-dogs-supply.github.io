@@ -79,7 +79,7 @@ function manDefense(field, offense) {
   const out = recv.map((p, i) => ({
     label: DEFENSE_LABELS[i],
     x: r1(p.x),
-    y: p.y < -2 ? 4 : 1.5,
+    y: p.y < -2 ? 5.2 : 4.2, // off the receiver, so the letters do not overlap
   }));
   const extras = [[0, 13], [0, 7], [-6, 9], [6, 9], [-10, 12], [10, 12]];
   for (let i = out.length, j = 0; i < DEFENSE_LABELS.length; i++, j++) {

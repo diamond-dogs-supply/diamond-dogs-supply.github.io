@@ -48,3 +48,19 @@ node --test playbook/tests/core.test.mjs
 ```
 
 Opening `/playbook/?debug` exposes `window.__playbook` for automated browser checks.
+
+## Defense calls
+
+Every defense has a one-word call (a dog breed) that says what coverage it is and who rushes. Rushers always start in their coverage spot and go on a 5 count.
+
+| Call | Coverage | Rusher(s) |
+|---|---|---|
+| Bulldog | Cover 3 | F, from the middle |
+| Husky | Cover 2 | F, from the middle |
+| Boxer | Quarters | F, from the middle |
+| Shepherd | Man, free safety | G |
+| Wolves | Cover 3 | D and G, both edges |
+| Hounds | Cover 2 | G pushes, C mirrors |
+| Terrier | Man, free safety | G, and C who peels onto the back |
+| Ghost | Looks Cover 2, plays Cover 3 | G |
+| Kennel | Goal line lanes | G |

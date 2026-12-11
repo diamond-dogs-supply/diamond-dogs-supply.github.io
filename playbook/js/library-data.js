@@ -625,4 +625,28 @@ export const ENTRIES = [
     ],
     droutes: [['G', 'pts', { pts: [[-3, -5], [-9, -9]], end: 'arrow', label: 'Rush 5' }]],
   },
+  {
+    id: 'p-d9', num: 9, kind: 'defense', cat: 'Defense', name: 'Goal line lanes',
+    short: 'Four short lanes across the field, two low defenders for the crossers, and a rusher on the 5 count. Built for the last 5 to 10 yards.',
+    points: [
+      'A, B, C and D each own a lane across the field, about 6 yards deep. Do not chase a receiver out of your lane; pass him on.',
+      'E and F sit low in the middle, at 2 yards. They take every drag and cross that comes through the middle, from the LOS to the lane line.',
+      'The crosser rule: when a receiver leaves your lane, say "Cross!", let him go and sit on the next receiver who enters. Never follow a crosser across two lanes.',
+      'G is the rusher: starts in the middle, then rushes on the 5 count.',
+      'Weak spots: a receiver standing still in the seam between two lanes, and the back corner of the end zone. A and D must stay inside the pylon.',
+    ],
+    beats: ['Zone', 'Blitz'],
+    field: { width: 40, length: 20, backfield: 9 },
+    off: '2x2',
+    def: [
+      ['A', -15, 6, 'z-flat', 'Lane', { c: [-15, 6], rx: 5, ry: 2.2 }],
+      ['B', -5, 6, 'z-flat', 'Lane', { c: [-5, 6], rx: 5, ry: 2.2 }],
+      ['C', 5, 6, 'z-flat', 'Lane', { c: [5, 6], rx: 5, ry: 2.2 }],
+      ['D', 15, 6, 'z-flat', 'Lane', { c: [15, 6], rx: 5, ry: 2.2 }],
+      ['E', -4.5, 2, 'z-flat', 'Low', { c: [-4.5, 2], rx: 4.5, ry: 1.5 }],
+      ['F', 4.5, 2, 'z-flat', 'Low', { c: [4.5, 2], rx: 4.5, ry: 1.5 }],
+      ['G', 0, 4],
+    ],
+    droutes: [['G', 'pts', { pts: [[0, -4], [0, -8.5]], end: 'arrow', label: 'Rush 5' }]],
+  },
 ];

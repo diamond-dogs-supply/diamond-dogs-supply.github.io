@@ -16,7 +16,7 @@ and needs no build step or server: plain JavaScript modules and an SVG field.
 
 ## Library
 
-The **Library** button opens the Diamond Dawgs playbook (12 offensive plays, 4 defensive patterns) and a set of concept diagrams (Smash, Curl-Flat, Snag, Stick, Mesh, Flood, Four Verticals, bunch and trips ideas, plus defensive zone pieces). Concepts show only the players and routes that matter. Any entry can be opened as a new play, flipped left to right, or mixed into the play you are editing (take the right or left half, only routes or only zones). The data lives in `js/library-data.js`; `js/library.js` builds and mixes entries.
+The **Library** button opens the Diamond Dawgs playbook (12 offensive plays, 8 defensive patterns with rushers) and a set of concept diagrams (Smash, Curl-Flat, Snag, Stick, Mesh, Flood, Four Verticals, bunch and trips ideas, plus defensive zone pieces). Concepts show only the players and routes that matter. Any entry can be opened as a new play, flipped left to right, or mixed into the play you are editing (take the right or left half, only routes or only zones). The data lives in `js/library-data.js`; `js/library.js` builds and mixes entries.
 
 ## Layout
 

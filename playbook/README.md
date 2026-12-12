@@ -51,19 +51,21 @@ Opening `/playbook/?debug` exposes `window.__playbook` for automated browser che
 
 ## Defense calls
 
-Every defense has a one-word call (a dog breed) that says what coverage it is and who rushes. Rushers always start in their coverage spot and go on a 5 count.
+Every defense has a call (a number and a dog breed, like "3 Bulldog") that says what coverage it is and who rushes. Rushers always start in their coverage spot and go on a 5 count.
 
 | Call | Coverage | Rusher(s) |
 |---|---|---|
-| Bulldog | Cover 3 | F, from the middle |
-| Mastiff | Cover 2 | F, from the middle |
-| Rottweiler | Quarters | F, from the middle |
-| Doberman | Man, free safety | G |
-| Wolfhound | Cover 3 | D and G, both edges |
-| Akita | Cover 2 | G pushes, C mirrors |
-| Pitbull | Man, free safety | G, and C who peels onto the back |
-| Coyote | Looks Cover 2, plays Cover 3 | G |
-| Shepherd | Goal line lanes | G |
+| 3 Bulldog | Cover 3 | V |
+| 3 Coyote | Looks Cover 2, plays Cover 3 | V |
+| 2 Boxer | Cover 2 | V |
+| 4 Corgi | Quarters | V |
+| 1 Husky | Man, free safety | V |
+| 3 Wolves | Cover 3, two edge rushers | V and N |
+| 2 Akita | Cover 2, push and mirror | V pushes, L mirrors |
+| 1 Pitbull | Man peel | V, and M who peels onto the back |
+| 4 Shepherd | Goal line lanes (four across) | V |
+
+The number is the coverage family: 1 = man with a free safety, 2 = two deep, 3 = three deep, 4 = four deep or across. The name says which version and who rushes.
 
 **Defensive philosophy: bend, do not break.** Linebackers (W, M, N, V) cover the middle tight. We give up the flats and short throws to the sideline, and tackle them. Nothing deep, nothing through the middle. In Cover 2 the corners (L, R) start in the flat but bail to the deep outside hole if their man goes vertical, then come back to the flat.
 

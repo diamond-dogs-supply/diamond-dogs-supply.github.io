@@ -497,8 +497,12 @@ test('sheet pages: @page size, paging, crop, titles and numbers', () => {
     plays.push(p);
   }
   const html = sheetHTML(plays, { preset: 'letter', mode: 'grid', cols: 2, rows: 1, numbers: true, title: true });
-  assert.equal((html.match(/class="sheet-page"/g) || []).length, 3, '5 plays at 2 per page is 3 pages');
-  assert.equal((html.match(/class="cell/g) || []).length, 5);
+  assert.equal((html.match(/class="sheet-page"/g) || []).length, 3, '5 plays + the position key at 2 per page is 3 pages');
+  assert.equal((html.match(/class="cell/g) || []).length, 6, '5 plays and the position key card');
+  assert.ok(html.includes('Position key') && html.includes('Viper'), 'a full-page sheet ends with the key');
+  const wrist = sheetHTML(plays, { preset: 'letter', mode: 'cards', cardW: 5, cardH: 2.75, cols: 2, rows: 2, margin: 0.4, gap: 0.2 });
+  assert.ok(!wrist.includes('Position key'), 'wristband cards never carry the key');
+  assert.ok(!sheetHTML(plays, { preset: 'letter', mode: 'grid', legend: false }).includes('Position key'), 'the key can be turned off');
   assert.ok(html.includes('1. Play &lt;0&gt;') && html.includes('5. Play &lt;4&gt;'), 'numbered and escaped titles');
   assert.ok(!html.includes('<0>'), 'names are escaped');
   const bare = sheetHTML(plays.slice(0, 1), { numbers: false, title: false, border: false });

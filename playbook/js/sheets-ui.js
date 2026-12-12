@@ -65,6 +65,7 @@ export function initSheets({ getPlays, toast, printRoot }) {
     set('cardh', toUnit(L.cardH, u), 0.05);
     for (const k of ['title', 'numbers', 'border', 'crop', 'order', 'primary', 'hot', 'fit', 'legend']) $('sh-' + k).checked = L[k];
     $('sh-show').value = L.show;
+    $('sh-legend').closest('label').hidden = L.mode === 'cards'; // wristband cards never carry the key
     $('sh-fit').disabled = !L.crop; // fitting works on the zoomed view, so it needs "Zoom to the action"
     for (const b of dlg.querySelectorAll('[data-mode]')) b.classList.toggle('on', b.dataset.mode === L.mode);
     $('sh-grid-row').hidden = L.mode === 'fixed';
@@ -112,7 +113,7 @@ export function initSheets({ getPlays, toast, printRoot }) {
     const u = g.layout.unit;
     const unitName = u === 'cm' ? 'cm' : 'in';
     const fmt = (v) => toUnit(v, u);
-    const pages = pageCount(plays.length + (g.layout.legend ? 1 : 0), g.perPage);
+    const pages = pageCount(plays.length + (g.layout.legend && g.layout.mode !== 'cards' ? 1 : 0), g.perPage);
     let t = g.cardCols ? `${g.cardCols * g.cardRows} card${g.cardCols * g.cardRows === 1 ? '' : 's'} (${fmt(g.cardW)} × ${fmt(g.cardH)} ${unitName}) per page, ${g.perCard} plays on each card, ${g.perPage} per page. Each play is ${fmt(g.cellW)} × ${fmt(g.cellH)} ${unitName}.` : `${g.cols} × ${g.rows} grid, ${g.perPage} per page${g.perPage < g.cols * g.rows ? ` (room for ${g.cols * g.rows})` : ''}. Each play is ${fmt(g.cellW)} × ${fmt(g.cellH)} ${unitName}.`;
     t += plays.length ? ` ${plays.length} play${plays.length === 1 ? '' : 's'} makes ${pages} page${pages === 1 ? '' : 's'}.` : '';
     if (!g.ok) t = 'These sizes leave too little room for a play. Make the page bigger or the margins and gaps smaller.';

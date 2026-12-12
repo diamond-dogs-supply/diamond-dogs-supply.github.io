@@ -44,7 +44,7 @@ export const SHEET_DEFAULT = Object.freeze({
   primary: false, // highlight read number 1
   hot: true, // show HOT tags
   fit: true, // trim the empty field past the deepest route (needs crop)
-  legend: false, // add a card that names the position letters
+  legend: true, // full-page layouts end with a card that names the position letters (never on wristband cards)
   show: 'all',
 });
 
@@ -250,7 +250,7 @@ function legendCell(L, cellW, bordered) {
 export function sheetHTML(playsIn, layoutIn) {
   const g = layoutSheet(layoutIn);
   const L = g.layout;
-  const plays = L.legend ? [...playsIn, { legend: true }] : playsIn; // the key is the last card
+  const plays = L.legend && L.mode !== 'cards' ? [...playsIn, { legend: true }] : playsIn; // the key is the last card of a full-page sheet
   const aspect = g.cellW / g.cellH;
   const pages = [];
   if (L.mode === 'cards') {

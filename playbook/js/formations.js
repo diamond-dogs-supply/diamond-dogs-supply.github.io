@@ -3,7 +3,10 @@
 // Everything is scaled down automatically when the field is narrow.
 
 export const OFFENSE_LABELS = ['Q', 'C', 'X', 'Y', 'Z', 'H', 'F'];
-export const DEFENSE_LABELS = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+// L / R corners, S safety, W Will, M Mike, N nickel (a second safety in two-deep looks), V viper (the rusher).
+export const DEFENSE_LABELS = ['L', 'R', 'S', 'W', 'M', 'N', 'V'];
+// man look: left-to-right over the five receivers, then the free safety and the viper
+const MAN_LABELS = ['L', 'W', 'M', 'N', 'R', 'S', 'V'];
 
 const r1 = (v) => {
   const x = Math.round(v * 10) / 10;
@@ -33,15 +36,15 @@ const OFFENSE = {
 const DEFENSE = {
   cover3: {
     name: 'Cover 3 look (3 deep, 4 under)',
-    p: [['A', -11, 11], ['B', 0, 13], ['C', 11, 11], ['D', -12.5, 5], ['E', -4.5, 5], ['F', 4.5, 5], ['G', 12.5, 5]],
+    p: [['L', -11, 11], ['S', 0, 13], ['R', 11, 11], ['W', -12.5, 5], ['M', -4.5, 5], ['V', 4.5, 5], ['N', 12.5, 5]],
   },
   cover2: {
     name: 'Cover 2 look (2 deep, 5 under)',
-    p: [['A', -8, 12], ['B', 8, 12], ['C', -14, 5], ['D', -7, 5], ['E', 0, 5], ['F', 7, 5], ['G', 14, 5]],
+    p: [['S', -8, 12], ['N', 8, 12], ['L', -14, 5], ['W', -7, 5], ['M', 0, 5], ['V', 7, 5], ['R', 14, 5]],
   },
   cover4: {
     name: 'Cover 4 look (4 deep, 3 under)',
-    p: [['A', -13, 11], ['B', -4.5, 12], ['C', 4.5, 12], ['D', 13, 11], ['E', -8, 5], ['F', 0, 5], ['G', 8, 5]],
+    p: [['L', -13, 11], ['S', -4.5, 12], ['N', 4.5, 12], ['R', 13, 11], ['W', -8, 5], ['V', 0, 5], ['M', 8, 5]],
   },
   man: { name: 'Man (follows the receivers)', p: null },
 };
@@ -77,14 +80,14 @@ function manDefense(field, offense) {
     .sort((a, b) => a.x - b.x)
     .slice(0, DEFENSE_LABELS.length);
   const out = recv.map((p, i) => ({
-    label: DEFENSE_LABELS[i],
+    label: MAN_LABELS[i],
     x: r1(p.x),
     y: p.y < -2 ? 5.2 : 4.2, // off the receiver, so the letters do not overlap
   }));
   const extras = [[0, 13], [0, 7], [-6, 9], [6, 9], [-10, 12], [10, 12]];
   for (let i = out.length, j = 0; i < DEFENSE_LABELS.length; i++, j++) {
     const [dx, y] = extras[j % extras.length];
-    out.push({ label: DEFENSE_LABELS[i], x: r1(cx + dx), y });
+    out.push({ label: MAN_LABELS[i], x: r1(cx + dx), y });
   }
   const yMax = field.length - field.backfield - 1;
   return out.map((p) => ({ ...p, y: Math.min(p.y, yMax) }));
@@ -110,7 +113,7 @@ export function formationPlayers(side, id, field, offense = []) {
 
 // Which zone each defender drops to for a given look (by label).
 export const COVERAGE_ZONES = {
-  cover3: { A: 'z-third', B: 'z-third', C: 'z-third', D: 'z-flat', G: 'z-flat', E: 'z-hook', F: 'z-hook' },
-  cover2: { A: 'z-half', B: 'z-half', C: 'z-flat', G: 'z-flat', D: 'z-hook', E: 'z-hook', F: 'z-hook' },
-  cover4: { A: 'z-quarter', B: 'z-quarter', C: 'z-quarter', D: 'z-quarter', E: 'z-flat', G: 'z-flat', F: 'z-hook' },
+  cover3: { L: 'z-third', S: 'z-third', R: 'z-third', W: 'z-flat', N: 'z-flat', M: 'z-hook', V: 'z-hook' },
+  cover2: { S: 'z-half', N: 'z-half', L: 'z-flat', R: 'z-flat', W: 'z-hook', M: 'z-hook', V: 'z-hook' },
+  cover4: { L: 'z-quarter', S: 'z-quarter', N: 'z-quarter', R: 'z-quarter', W: 'z-flat', M: 'z-flat', V: 'z-hook' },
 };

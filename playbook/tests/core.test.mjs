@@ -21,7 +21,7 @@ test('new play has 7v7 with letter labels, all inside the field', () => {
   const off = play.players.filter((p) => p.side === 'O').map((p) => p.label).sort();
   assert.deepEqual(off, ['C', 'F', 'H', 'Q', 'X', 'Y', 'Z']);
   const def = play.players.filter((p) => p.side === 'D').map((p) => p.label).sort();
-  assert.deepEqual(def, ['A', 'B', 'C', 'D', 'E', 'F', 'G']);
+  assert.deepEqual(def, ['L', 'M', 'N', 'R', 'S', 'V', 'W']);
   for (const p of play.players) {
     assert.ok(p.x >= 0 && p.x <= play.field.width, `x in field for ${p.label}`);
     assert.ok(p.y >= -play.field.backfield && p.y <= play.field.length - play.field.backfield, `y in field for ${p.label}`);
@@ -347,29 +347,29 @@ test('every zone preset keeps its ellipse inside the field, for several field si
 
 test('setting a zone on a defender, editing it, and undoing', () => {
   const ed = new Editor(newPlay());
-  const d = byLabel(ed.play, 'D', 'E');
+  const d = byLabel(ed.play, 'D', 'M');
   ed.select(d.id);
   assert.equal(ed.ui.sel.kind, 'zone', 'a defender opens on the zone tab');
   ed.setPreset(d.id, 'zone', 'z-hook');
-  const z = zoneOf(ed, 'E');
+  const z = zoneOf(ed, 'M');
   assert.equal(z.kind, 'zone');
   assert.equal(z.points.length, 1);
   assert.ok(z.zone.rx > 1 && z.zone.ry > 1);
   assert.equal(z.label, 'Hook');
   ed.updateRoute(z.id, { rx: 99, label: 'Curl/flat and more' });
-  assert.equal(zoneOf(ed, 'E').zone.rx, 20, 'width clamps to half the field');
-  assert.equal(zoneOf(ed, 'E').label.length, 10);
-  const before = zoneOf(ed, 'E').points[0];
+  assert.equal(zoneOf(ed, 'M').zone.rx, 20, 'width clamps to half the field');
+  assert.equal(zoneOf(ed, 'M').label.length, 10);
+  const before = zoneOf(ed, 'M').points[0];
   ed.beginGesture();
   ed.movePoint(z.id, 0, 10, 12);
   ed.endGesture();
-  assert.notDeepEqual(zoneOf(ed, 'E').points[0], before);
+  assert.notDeepEqual(zoneOf(ed, 'M').points[0], before);
   ed.undo();
-  assert.deepEqual(zoneOf(ed, 'E').points[0], before);
+  assert.deepEqual(zoneOf(ed, 'M').points[0], before);
   ed.deletePoint(z.id, 0);
-  assert.ok(zoneOf(ed, 'E'), 'the zone centre cannot be deleted');
+  assert.ok(zoneOf(ed, 'M'), 'the zone centre cannot be deleted');
   ed.dragZoneEdge(z.id, 'y', 20, 14);
-  assert.ok(zoneOf(ed, 'E').edited);
+  assert.ok(zoneOf(ed, 'M').edited);
 });
 
 test('offence cannot take zones; defenders can still have a path route', () => {
@@ -379,7 +379,7 @@ test('offence cannot take zones; defenders can still have a path route', () => {
   assert.equal(ed.ui.sel.kind, 'route');
   ed.setKind('zone');
   assert.equal(ed.ui.sel.kind, 'route', 'zone tab is not available to offence');
-  const d = byLabel(ed.play, 'D', 'D');
+  const d = byLabel(ed.play, 'D', 'W');
   ed.setPreset(d.id, 'route', 'flat');
   ed.select(d.id);
   assert.equal(ed.ui.sel.kind, 'route', 'a defender with only a path opens on it');

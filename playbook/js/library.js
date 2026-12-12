@@ -75,7 +75,7 @@ export function buildEntry(e, { flip = false } = {}) {
   if (e.cov && COVERAGE_ZONES[e.cov]) ed.applyCoverageZones(e.cov);
   if (e.freeSafety) {
     // the deep-middle defender in man-free: a deep zone, drawn from wherever he stands
-    const fs = byLabel('D', 'F');
+    const fs = byLabel('D', 'S');
     if (fs) {
       ed.setPreset(fs.id, 'zone', 'z-third');
       const r = findRoute(ed.play, fs.id, 'zone');

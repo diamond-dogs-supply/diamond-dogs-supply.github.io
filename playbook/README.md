@@ -64,3 +64,5 @@ Every defense has a one-word call (a dog breed) that says what coverage it is an
 | Pitbull | Man, free safety | G, and C who peels onto the back |
 | Coyote | Looks Cover 2, plays Cover 3 | G |
 | Shepherd | Goal line lanes | G |
+
+**Defensive philosophy: bend, do not break.** Linebackers (W, M, N, V) cover the middle tight. We give up the flats and short throws to the sideline, and tackle them. Nothing deep, nothing through the middle. In Cover 2 the corners (L, R) start in the flat but bail to the deep outside hole if their man goes vertical, then come back to the flat.

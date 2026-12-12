@@ -202,8 +202,8 @@ function zoneParts(play, route, g, K = 1) {
     const edge = { x: cx + dx / k, y: cy + dy / k };
     const len = Math.hypot(edge.x - px, edge.y - py);
     const u = { x: (edge.x - px) / len, y: (edge.y - py) / len };
-    const start = { x: px + u.x * 1.5 * K, y: py + u.y * 1.5 * K }; // start outside the defender's X
-    if (len > 2.2 * K) line = [start, edge];
+    const start = { x: px + u.x * 1.8 * K, y: py + u.y * 1.8 * K }; // start outside the defender's badge
+    if (len > 2.6 * K) line = [start, edge];
   }
   return { cx, cy, line };
 }
@@ -222,9 +222,33 @@ function drawZone(play, route, g, opts, th, selected) {
   }
   const hit = opts.editor ? ` data-rid="${esc(route.id)}" style="cursor:pointer"` : '';
   under += `<ellipse cx="${f(zp.cx)}" cy="${f(zp.cy)}" rx="${f(rx)}" ry="${f(ry)}" fill="${color}" fill-opacity="0.17" stroke="${color}" stroke-width="${f(sw)}" stroke-dasharray="${f(0.9 * K)} ${f(0.5 * K)}"${hit}/>`;
-  if (route.label) {
-    const size = Math.max(0.6, Math.min(1.05 * K, (rx * 1.7) / (route.label.length * 0.6)));
-    under += `<text x="${f(zp.cx)}" y="${f(zp.cy - Math.min(ry * 0.3, 1.1) + size * 0.35)}" text-anchor="middle" font-family="${FONT}" font-size="${f(size)}" font-weight="700" fill="${color}" stroke="${th.halo}" stroke-width="${f(0.2 * K)}" style="paint-order:stroke;pointer-events:none">${esc(route.label)}</text>`;
+  {
+    // who owns the zone: his letter in a small badge, then the zone's name
+    const owner = findPlayer(play, route.playerId);
+    const letter = owner ? String(owner.label).slice(0, 2) : '';
+    const text = route.label || '';
+    const size = Math.max(0.6, Math.min(1.05 * K, (rx * 1.7) / (Math.max(1, text.length) * 0.6 + 2.2)));
+    const bw = 1.7 * size / 1.05;
+    const tw = text.length * 0.6 * size;
+    const gap = text ? 0.45 * size : 0;
+    const total = bw + gap + tw;
+    let ly = zp.cy - Math.min(ry * 0.3, 1.1);
+    const x0 = zp.cx - total / 2;
+    // the defender stands in his own zone: lift the label just above his badge so it is not hidden
+    let sideText = false;
+    if (owner && Math.abs(owner.x - zp.cx) < total / 2 + 1.2 * K && Math.abs(g.sy(owner.y) - ly) < 1.9 * K) {
+      if (ry < 2.8) sideText = true; // a shallow zone: just the name, beside the defender
+      else ly = Math.min(zp.cy, g.sy(owner.y)) - (1.1 * K + bw / 2 + 0.3 * K);
+    }
+    if (sideText) {
+      if (text) under += `<text x="${f(owner.x + 1.5 * K)}" y="${f(g.sy(owner.y) + size * 0.35)}" text-anchor="start" font-family="${FONT}" font-size="${f(size)}" font-weight="700" fill="${color}" stroke="${th.halo}" stroke-width="${f(0.2 * K)}" style="paint-order:stroke;pointer-events:none">${esc(text)}</text>`;
+    } else if (letter) {
+      under += `<rect x="${f(x0)}" y="${f(ly - bw / 2)}" width="${f(bw)}" height="${f(bw)}" rx="${f(bw * 0.25)}" fill="${color}" style="pointer-events:none"/>`;
+      under += `<text x="${f(x0 + bw / 2)}" y="${f(ly + size * 0.36)}" text-anchor="middle" font-family="${FONT}" font-size="${f(size * (letter.length > 1 ? 0.75 : 1))}" font-weight="700" fill="#ffffff" style="pointer-events:none">${esc(letter)}</text>`;
+    }
+    if (text && !sideText) {
+      under += `<text x="${f(x0 + bw + gap)}" y="${f(ly + size * 0.35)}" text-anchor="start" font-family="${FONT}" font-size="${f(size)}" font-weight="700" fill="${color}" stroke="${th.halo}" stroke-width="${f(0.2 * K)}" style="paint-order:stroke;pointer-events:none">${esc(text)}</text>`;
+    }
   }
   const over = zp.line ? drawRoute(play, route, opts, th, selected, zp.line) : '';
   return { under, over };
@@ -245,10 +269,10 @@ function drawPlayer(p, g, th, opts) {
     out += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(1.15 * K)}" fill="${th.offFill}" stroke="${th.offStroke}" stroke-width="${f(0.18 * K)}"/>`;
     out += `<text x="${f(cx)}" y="${f(cy + (small ? 0.3 : 0.38) * K)}" text-anchor="middle" font-family="${FONT}" font-size="${f((small ? 0.8 : 1.1) * K)}" font-weight="700" fill="${th.offText}" style="pointer-events:none">${label}</text>`;
   } else {
-    const a = 0.95 * K;
-    out += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(1.6 * K)}" fill="transparent"/>`;
-    out += `<path d="M${f(cx - a)} ${f(cy - a)} L${f(cx + a)} ${f(cy + a)} M${f(cx + a)} ${f(cy - a)} L${f(cx - a)} ${f(cy + a)}" stroke="${th.def}" stroke-width="${f(0.34 * K)}" stroke-linecap="round" fill="none"/>`;
-    out += `<text x="${f(cx)}" y="${f(cy + 2.35 * K)}" text-anchor="middle" font-family="${FONT}" font-size="${f(0.95 * K)}" font-weight="700" fill="${th.def}" stroke="${th.halo}" stroke-width="${f(0.22 * K)}" style="paint-order:stroke;pointer-events:none">${label}</text>`;
+    // a defender is a solid badge with his letter, so he reads as clearly as the offense circles
+    const h = 1.1 * K;
+    out += `<rect x="${f(cx - h)}" y="${f(cy - h)}" width="${f(2 * h)}" height="${f(2 * h)}" rx="${f(0.45 * K)}" fill="${th.def}" stroke="${th.halo}" stroke-width="${f(0.16 * K)}"/>`;
+    out += `<text x="${f(cx)}" y="${f(cy + (small ? 0.3 : 0.4) * K)}" text-anchor="middle" font-family="${FONT}" font-size="${f((small ? 0.8 : 1.15) * K)}" font-weight="700" fill="#ffffff" style="pointer-events:none">${label}</text>`;
   }
   return out + '</g>';
 }

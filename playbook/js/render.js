@@ -222,33 +222,14 @@ function drawZone(play, route, g, opts, th, selected) {
   }
   const hit = opts.editor ? ` data-rid="${esc(route.id)}" style="cursor:pointer"` : '';
   under += `<ellipse cx="${f(zp.cx)}" cy="${f(zp.cy)}" rx="${f(rx)}" ry="${f(ry)}" fill="${color}" fill-opacity="0.17" stroke="${color}" stroke-width="${f(sw)}" stroke-dasharray="${f(0.9 * K)} ${f(0.5 * K)}"${hit}/>`;
-  {
-    // who owns the zone: his letter in a small badge, then the zone's name
-    const owner = findPlayer(play, route.playerId);
-    const letter = owner ? String(owner.label).slice(0, 2) : '';
-    const text = route.label || '';
-    const size = Math.max(0.6, Math.min(1.05 * K, (rx * 1.7) / (Math.max(1, text.length) * 0.6 + 2.2)));
-    const bw = 1.7 * size / 1.05;
-    const tw = text.length * 0.6 * size;
-    const gap = text ? 0.45 * size : 0;
-    const total = bw + gap + tw;
-    let ly = zp.cy - Math.min(ry * 0.3, 1.1);
-    const x0 = zp.cx - total / 2;
-    // the defender stands in his own zone: lift the label just above his badge so it is not hidden
-    let sideText = false;
-    if (owner && Math.abs(owner.x - zp.cx) < total / 2 + 1.2 * K && Math.abs(g.sy(owner.y) - ly) < 1.9 * K) {
-      if (ry < 2.8) sideText = true; // a shallow zone: just the name, beside the defender
-      else ly = Math.min(zp.cy, g.sy(owner.y)) - (1.1 * K + bw / 2 + 0.3 * K);
-    }
-    if (sideText) {
-      if (text) under += `<text x="${f(owner.x + 1.5 * K)}" y="${f(g.sy(owner.y) + size * 0.35)}" text-anchor="start" font-family="${FONT}" font-size="${f(size)}" font-weight="700" fill="${color}" stroke="${th.halo}" stroke-width="${f(0.2 * K)}" style="paint-order:stroke;pointer-events:none">${esc(text)}</text>`;
-    } else if (letter) {
-      under += `<rect x="${f(x0)}" y="${f(ly - bw / 2)}" width="${f(bw)}" height="${f(bw)}" rx="${f(bw * 0.25)}" fill="${color}" style="pointer-events:none"/>`;
-      under += `<text x="${f(x0 + bw / 2)}" y="${f(ly + size * 0.36)}" text-anchor="middle" font-family="${FONT}" font-size="${f(size * (letter.length > 1 ? 0.75 : 1))}" font-weight="700" fill="#ffffff" style="pointer-events:none">${esc(letter)}</text>`;
-    }
-    if (text && !sideText) {
-      under += `<text x="${f(x0 + bw + gap)}" y="${f(ly + size * 0.35)}" text-anchor="start" font-family="${FONT}" font-size="${f(size)}" font-weight="700" fill="${color}" stroke="${th.halo}" stroke-width="${f(0.2 * K)}" style="paint-order:stroke;pointer-events:none">${esc(text)}</text>`;
-    }
+  if (route.label) {
+    const size = Math.max(0.6, Math.min(1.05 * K, (rx * 1.7) / (route.label.length * 0.6)));
+    // keep the name clear of the defender's badge when he stands in his own zone
+    const own = findPlayer(play, route.playerId);
+    const half = (route.label.length * 0.6 * size) / 2 + 1.2 * K;
+    let ty = zp.cy - Math.min(ry * 0.3, 1.1);
+    if (own && Math.abs(own.x - zp.cx) < half && Math.abs(g.sy(own.y) - ty) < 1.7 * K) ty = g.sy(own.y) - 1.9 * K;
+    under += `<text x="${f(zp.cx)}" y="${f(ty + size * 0.35)}" text-anchor="middle" font-family="${FONT}" font-size="${f(size)}" font-weight="700" fill="${color}" stroke="${th.halo}" stroke-width="${f(0.2 * K)}" style="paint-order:stroke;pointer-events:none">${esc(route.label)}</text>`;
   }
   const over = zp.line ? drawRoute(play, route, opts, th, selected, zp.line) : '';
   return { under, over };

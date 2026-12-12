@@ -59,13 +59,13 @@ Every defense has a call (a number and a dog breed, like "3 Bulldog") that says 
 | 3 Coyote | Looks Cover 2, plays Cover 3 | V |
 | 2 Boxer | Cover 2 | V |
 | 4 Corgi | Quarters | V |
-| 1 Husky | Man, free safety | V |
+| 1 Husky | Man, all six eligibles covered (S on the center) | V |
 | 3 Wolves | Cover 3, two edge rushers | V and N |
 | 2 Akita | Cover 2, push and mirror | V pushes, L mirrors |
 | 1 Pitbull | Man peel | V, and M who peels onto the back |
 | 4 Shepherd | Goal line lanes (four across) | V |
 
-The number is the coverage family: 1 = man with a free safety, 2 = two deep, 3 = three deep, 4 = four deep or across. The name says which version and who rushes.
+The number is the coverage family: 1 = man, 2 = two deep, 3 = three deep, 4 = four deep or across. The name says which version and who rushes.
 
 **Defensive philosophy: bend, do not break.** Linebackers (W, M, N, V) cover the middle tight. We give up the flats and short throws to the sideline, and tackle them. Nothing deep, nothing through the middle. In Cover 2 the corners (L, R) start in the flat but bail to the deep outside hole if their man goes vertical, then come back to the flat.
 

@@ -5,8 +5,6 @@
 export const OFFENSE_LABELS = ['Q', 'C', 'X', 'Y', 'Z', 'H', 'F'];
 // L / R corners, S safety, W Will, M Mike, N nickel (a second safety in two-deep looks), V viper (the rusher).
 export const DEFENSE_LABELS = ['L', 'R', 'S', 'W', 'M', 'N', 'V'];
-// man look: left-to-right over the five receivers, then the free safety and the viper
-const MAN_LABELS = ['L', 'W', 'M', 'N', 'R', 'S', 'V'];
 
 const r1 = (v) => {
   const x = Math.round(v * 10) / 10;
@@ -76,18 +74,24 @@ function place(list, field, mirror) {
 function manDefense(field, offense) {
   const cx = field.width / 2;
   const recv = offense
-    .filter((p) => !(Math.abs(p.x - cx) < 1.5 && p.y > -6.5)) // skip center and QB
+    .filter((p) => !(Math.abs(p.x - cx) < 1.5 && p.y < -3)) // everyone but the QB: the center is eligible too
     .sort((a, b) => a.x - b.x)
-    .slice(0, DEFENSE_LABELS.length);
-  const out = recv.map((p, i) => ({
-    label: MAN_LABELS[i],
-    x: r1(p.x),
-    y: p.y < -2 ? 5.2 : 4.2, // off the receiver, so the letters do not overlap
-  }));
-  const extras = [[0, 13], [0, 7], [-6, 9], [6, 9], [-10, 12], [10, 12]];
-  for (let i = out.length, j = 0; i < DEFENSE_LABELS.length; i++, j++) {
-    const [dx, y] = extras[j % extras.length];
-    out.push({ label: MAN_LABELS[i], x: r1(cx + dx), y });
+    .slice(0, DEFENSE_LABELS.length - 1);
+  // S takes the center, M takes the back; the rest go left to right: L, W, (M), N, R
+  const center = recv.find((p) => Math.abs(p.x - cx) < 1.5 && p.y > -1);
+  const back = recv.find((p) => p !== center && p.y < -2);
+  const pool = back ? ['L', 'W', 'N', 'R'] : ['L', 'W', 'M', 'N', 'R'];
+  let k = 0;
+  const out = recv.map((p) => {
+    const label = p === center ? 'S' : p === back ? 'M' : pool[k++] || DEFENSE_LABELS[(recv.length + k) % DEFENSE_LABELS.length];
+    return { label, x: r1(p.x), y: p.y < -2 ? 5.2 : 4.2 }; // off the receiver, so the letters do not overlap
+  });
+  out.push({ label: 'V', x: r1(cx - 3.2), y: 7.5 }); // the rusher starts as a robber
+  // if the offense has fewer than six eligibles, the extra defenders sit deep and free
+  const spare = [[0, 13], [-8, 11], [8, 11], [-4, 9], [4, 9]];
+  for (const l of DEFENSE_LABELS) {
+    if (out.length >= DEFENSE_LABELS.length) break;
+    if (!out.some((p) => p.label === l)) out.push({ label: l, x: r1(cx + spare[out.length % spare.length][0]), y: spare[out.length % spare.length][1] });
   }
   const yMax = field.length - field.backfield - 1;
   return out.map((p) => ({ ...p, y: Math.min(p.y, yMax) }));

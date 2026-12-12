@@ -44,6 +44,7 @@ export const SHEET_DEFAULT = Object.freeze({
   primary: false, // highlight read number 1
   hot: true, // show HOT tags
   fit: true, // trim the empty field past the deepest route (needs crop)
+  legend: false, // add a card that names the position letters
   show: 'all',
 });
 
@@ -86,6 +87,7 @@ export function normLayout(raw = {}) {
     primary: raw.primary === undefined ? d.primary : !!raw.primary,
     hot: raw.hot === undefined ? d.hot : !!raw.hot,
     fit: raw.fit === undefined ? d.fit : !!raw.fit,
+    legend: raw.legend === undefined ? d.legend : !!raw.legend,
     show: ['all', 'off', 'def'].includes(raw.show) ? raw.show : 'all',
   };
 }
@@ -230,15 +232,30 @@ function cellSVG(playIn, n, L, aspect, cellW) {
   });
 }
 
+
+// The position key: what each letter means, so subs and new players can learn them.
+export const OFFENSE_KEY = [['Q', 'Quarterback'], ['C', 'Center'], ['X', 'Outside receiver, left'], ['Z', 'Outside receiver, right'], ['Y', 'Inside receiver, left'], ['H', 'Inside receiver, right'], ['F', 'Back']];
+export const DEFENSE_KEY = [['L', 'Left corner'], ['R', 'Right corner'], ['S', 'Safety'], ['W', 'Will linebacker (left)'], ['M', 'Mike linebacker (middle)'], ['N', 'Nickel linebacker'], ['V', 'Viper (the rusher)']];
+
+function legendCell(L, cellW, bordered) {
+  const pt = Math.max(4.2, Math.min(9, cellW * 2.5));
+  const col = (title, rows) => `<div><b>${title}</b>${rows.map(([k, v]) => `<div class="lg-row"><span class="lg-k">${esc(k)}</span> ${esc(v)}</div>`).join('')}</div>`;
+  const parts = [];
+  if (L.show !== 'def') parts.push(col('Offense', OFFENSE_KEY));
+  if (L.show !== 'off') parts.push(col('Defense', DEFENSE_KEY));
+  return `<div class="cell legend${bordered ? ' bordered' : ''}" role="group" aria-label="Position key" style="font-size:${round(pt, 2)}pt;grid-template-columns:repeat(${parts.length},1fr)">${parts.join('')}</div>`;
+}
+
 // Markup for the pages. `plays` are full play objects in print order.
-export function sheetHTML(plays, layoutIn) {
+export function sheetHTML(playsIn, layoutIn) {
   const g = layoutSheet(layoutIn);
   const L = g.layout;
+  const plays = L.legend ? [...playsIn, { legend: true }] : playsIn; // the key is the last card
   const aspect = g.cellW / g.cellH;
   const pages = [];
   if (L.mode === 'cards') {
     const cellStyle = `grid-template-columns:repeat(${g.cols},${g.cellW}in);grid-auto-rows:${g.cellH}in;gap:${CARD_GAP}in;padding:${CARD_PAD}in`;
-    const cell = (p, n) => `<div class="cell${L.border ? ' bordered' : ''}" role="group" aria-label="${esc(`Play ${n}: ${p.name || 'Untitled'}`)}">${cellSVG(p, n, L, aspect, g.cellW)}</div>`;
+    const cell = (p, n) => p.legend ? legendCell(L, g.cellW, L.border) : `<div class="cell${L.border ? ' bordered' : ''}" role="group" aria-label="${esc(`Play ${n}: ${p.name || 'Untitled'}`)}">${cellSVG(p, n, L, aspect, g.cellW)}</div>`;
     for (let i = 0; i < plays.length; i += g.perPage) {
       const cards = [];
       for (let j = i; j < Math.min(plays.length, i + g.perPage); j += g.perCard) {
@@ -253,7 +270,7 @@ export function sheetHTML(plays, layoutIn) {
   for (let i = 0; i < plays.length; i += g.perPage) {
     const cells = plays
       .slice(i, i + g.perPage)
-      .map((p, k) => `<div class="cell${L.border ? ' bordered' : ''}" role="group" aria-label="${esc(`Play ${i + k + 1}: ${p.name || 'Untitled'}`)}">${cellSVG(p, i + k + 1, L, aspect, g.cellW)}</div>`)
+      .map((p, k) => p.legend ? legendCell(L, g.cellW, L.border) : `<div class="cell${L.border ? ' bordered' : ''}" role="group" aria-label="${esc(`Play ${i + k + 1}: ${p.name || 'Untitled'}`)}">${cellSVG(p, i + k + 1, L, aspect, g.cellW)}</div>`)
       .join('');
     // 0.02in shorter than the paper so rounding can never spill onto an extra page
     const style = `width:${L.pageW}in;height:${round(L.pageH - 0.02)}in;padding:${L.margin}in;gap:${L.gap}in;grid-template-columns:repeat(${g.cols},${g.cellW}in);grid-auto-rows:${g.cellH}in`;

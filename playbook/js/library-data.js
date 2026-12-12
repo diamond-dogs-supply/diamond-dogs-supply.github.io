@@ -478,7 +478,7 @@ export const ENTRIES = [
     points: [
       'Call 3 BULLDOG. Rusher: V, from the middle, on the 5 count.',
       'L, S and R take the deep thirds. W, M and N are tight hook defenders in the middle. The flats are given up on purpose.',
-      'V starts between M and N and takes any shallow cross for the 5 count, then rushes the QB (Rush 5).',
+      'V starts between M and N and takes any shallow cross for the 5 count, then rushes the QB .',
       'Bend, do not break: anything thrown to the flat is tackled by W, N or the thirds coming up. Nothing gets in behind us or through the middle.',
       'Weak spots: the seams between the thirds, and short throws to the sideline.',
     ],
@@ -491,7 +491,7 @@ export const ENTRIES = [
       ['N', 9, 5, 'z-hook', 'Hook', { c: [8.5, 8.5], rx: 5 }],
       ['V', 3, 5],
     ],
-    droutes: [['V', 'pts', { pts: [[-3, -4], [-3, -8.5]], end: 'arrow', label: 'Rush 5' }]],
+    droutes: [['V', 'pts', { pts: [[-3, -4], [-3, -8.5]], end: 'arrow' }]],
   },
   {
     id: 'p-d8', num: 2, kind: 'defense', cat: 'Defense', name: '3 Coyote · Disguise',
@@ -499,7 +499,7 @@ export const ENTRIES = [
     points: [
       'Call 3 COYOTE. Looks like Cover 2, plays Cover 3. Rusher: V, on the 5 count.',
       'L and R start deep like Cover 2, then take the outside thirds. S starts shallow and backs up into the deep middle third.',
-      'W, M and N are tight hooks in the middle. The flats are given up. V starts in the flat on his side and rushes on the 5 count (Rush 5).',
+      'W, M and N are tight hooks in the middle. The flats are given up. V starts in the flat on his side and rushes on the 5 count .',
       'Do not move until the ball is snapped. The QB reads two deep and may throw into the seam.',
       'Weak spots: S must time the snap. If he is late the middle is open.',
     ],
@@ -513,7 +513,7 @@ export const ENTRIES = [
       ['M', 0, 5, 'z-hook', 'Hook', { c: [0, 8.5], rx: 4.5 }], ['N', 8, 5, 'z-hook', 'Hook', { c: [8, 8.5], rx: 5 }],
       ['V', 14, 5],
     ],
-    droutes: [['V', 'pts', { pts: [[-3, -5], [-9, -9]], end: 'arrow', label: 'Rush 5' }]],
+    droutes: [['V', 'pts', { pts: [[-3, -5], [-9, -9]], end: 'arrow' }]],
   },
   {
     id: 'p-d2', num: 3, kind: 'defense', cat: 'Defense', name: '2 Boxer',
@@ -522,7 +522,7 @@ export const ENTRIES = [
       'Call 2 BOXER. Rusher: V, from the middle, on the 5 count.',
       'S and N each take a deep half. W and M are tight hooks and own the middle.',
       'L and R start in the flat. If their man goes vertical, they bail to the deep outside hole (dashed arrow), then come back to the flat once he is covered. That closes the hole Cover 2 leaves.',
-      'V starts in the middle, takes any shallow cross for the 5 count, then rushes (Rush 5).',
+      'V starts in the middle, takes any shallow cross for the 5 count, then rushes .',
       'Bend, do not break: we give up the flat and the short sideline. Nothing deep, nothing in the middle.',
       'Weak spots: the deep middle between the halves, and a corner who bails too late.',
     ],
@@ -536,7 +536,7 @@ export const ENTRIES = [
       ['V', 0, 5],
     ],
     droutes: [
-      ['V', 'pts', { pts: [[0, -4], [0, -8.5]], end: 'arrow', label: 'Rush 5' }],
+      ['V', 'pts', { pts: [[0, -4], [0, -8.5]], end: 'arrow' }],
       ['L', 'pts', { pts: [[0, 7]], dash: true, end: 'arrow', label: 'Bail' }],
       ['R', 'pts', { pts: [[0, 7]], dash: true, end: 'arrow', label: 'Bail' }],
     ],
@@ -547,7 +547,7 @@ export const ENTRIES = [
     points: [
       'Call 4 CORGI. Rusher: V, from the middle, on the 5 count.',
       'L, S, N and R take a quarter each. W and M are tight hooks in the middle. The flats are given up.',
-      'V starts in the middle hook spot, then rushes on the 5 count (Rush 5).',
+      'V starts in the middle hook spot, then rushes on the 5 count .',
       'If a receiver comes into a deep defender\'s zone, he plays him man to man.',
       'Weak spots: the short middle and crossing routes (Mesh, Drive).',
     ],
@@ -558,7 +558,7 @@ export const ENTRIES = [
       ['W', -5, 5, 'z-hook', 'Hook', { c: [-4.5, 8.5], rx: 5 }], ['M', 5, 5, 'z-hook', 'Hook', { c: [4.5, 8.5], rx: 5 }],
       ['V', 0, 5],
     ],
-    droutes: [['V', 'pts', { pts: [[0, -4], [0, -8.5]], end: 'arrow', label: 'Rush 5' }]],
+    droutes: [['V', 'pts', { pts: [[0, -4], [0, -8.5]], end: 'arrow' }]],
   },
   {
     id: 'p-d4', num: 5, kind: 'defense', cat: 'Defense', name: '1 Husky',
@@ -573,7 +573,7 @@ export const ENTRIES = [
     ],
     beats: ['Man', 'Blitz'],
     off: '2x2', defForm: 'man',
-    droutes: [['V', 'pts', { pts: [[3.2, -12]], end: 'arrow', label: 'Rush 5' }]],
+    droutes: [['V', 'pts', { pts: [[3.2, -12]], end: 'arrow' }]],
   },
   {
     id: 'p-d5', num: 6, kind: 'defense', cat: 'Defense', name: '3 Wolves',
@@ -581,7 +581,7 @@ export const ENTRIES = [
     points: [
       'Call 3 WOLVES. Rushers: V (left edge) and N (right edge), on the 5 count.',
       'L, S and R take the deep thirds. W and M take the hooks.',
-      'V and N start in the flats, give the offense that look, and both rush on the 5 count (Rush 5).',
+      'V and N start in the flats, give the offense that look, and both rush on the 5 count .',
       'Rush outside in: take the QB\'s throwing side first and do not let him roll out.',
       'Weak spots: the flats are open after the rush, so quick outs and swings are the throw. W and M must break out to them.',
     ],
@@ -593,8 +593,8 @@ export const ENTRIES = [
       ['V', -12.5, 5], ['N', 12.5, 5],
     ],
     droutes: [
-      ['V', 'pts', { pts: [[5, -5], [10.5, -8.5]], end: 'arrow', label: 'Rush 5' }],
-      ['N', 'pts', { pts: [[-5, -5], [-10.5, -8.5]], end: 'arrow', label: 'Rush 5' }],
+      ['V', 'pts', { pts: [[5, -5], [10.5, -8.5]], end: 'arrow' }],
+      ['N', 'pts', { pts: [[-5, -5], [-10.5, -8.5]], end: 'arrow' }],
     ],
   },
   {
@@ -636,7 +636,7 @@ export const ENTRIES = [
     beats: ['Man', 'Blitz'],
     off: '2x2', defForm: 'man',
     droutes: [
-      ['V', 'pts', { pts: [[3.2, -12]], end: 'arrow', label: 'Rush 5' }],
+      ['V', 'pts', { pts: [[3.2, -12]], end: 'arrow' }],
       ['M', 'pts', { pts: [[-1, -5], [-3.2, -10]], end: 'arrow', label: 'Peel' }],
     ],
   },
@@ -663,6 +663,6 @@ export const ENTRIES = [
       ['S', 4.5, 2, 'z-flat', 'Low', { c: [4.5, 2], rx: 4.5, ry: 1.5 }],
       ['V', 0, 4],
     ],
-    droutes: [['V', 'pts', { pts: [[0, -4], [0, -8.5]], end: 'arrow', label: 'Rush 5' }]],
+    droutes: [['V', 'pts', { pts: [[0, -4], [0, -8.5]], end: 'arrow' }]],
   },
 ];

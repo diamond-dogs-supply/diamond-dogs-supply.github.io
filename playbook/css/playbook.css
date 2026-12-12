@@ -198,6 +198,9 @@ dialog p { margin: 0; }
 .cell { position: relative; overflow: hidden; box-sizing: border-box; background: #fff; }
 .cell.bordered { border: 1px solid #222; }
 .cell svg { display: block; width: 100%; height: 100%; }
+.cell.legend { display: grid; gap: 0.06in; padding: 0.06in; line-height: 1.35; color: #111; }
+.cell.legend b { display: block; margin-bottom: 0.02in; }
+.cell.legend .lg-k { display: inline-block; width: 1.3em; font-weight: 700; color: #b0141e; }
 
 @media (max-width: 820px) {
 	#sheet-dialog { width: 96vw; padding: 12px; }
@@ -245,3 +248,9 @@ dialog p { margin: 0; }
 /* cut-out cards on a page (wristbands) */
 .sheet-page.cards { align-items: start; }
 .card { display: grid; box-sizing: border-box; background: #fff; border: 1px dashed #777; overflow: hidden; }
+
+.lib-key { margin: 8px 0 4px; font-size: 13px; }
+.lib-key summary { cursor: pointer; color: var(--muted); }
+.lib-key-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 24px; padding: 8px 0 0; }
+.lib-key-body b { display: block; margin-bottom: 2px; }
+.lib-key-body .lg-k { display: inline-block; width: 1.6em; font-weight: 700; color: #ff6b6b; }

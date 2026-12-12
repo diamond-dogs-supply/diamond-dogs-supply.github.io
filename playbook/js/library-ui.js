@@ -2,11 +2,17 @@
 // them, open one as a new play, or mix pieces of it into the current play.
 
 import { esc, playToSVG } from './render.js';
+import { OFFENSE_KEY, DEFENSE_KEY } from './sheet.js';
 import { COLLECTIONS, CATEGORIES, BEATS, entryById, freshCopy, mixInto, notesFor, playFor, searchEntries } from './library.js';
 
 const $ = (id) => document.getElementById(id);
 
 export function initLibrary({ getEditor, addPlay, addPlays, toast }) {
+  const keyBody = document.getElementById('lib-key-body');
+  if (keyBody) {
+    const col = (t, rows) => `<div><b>${t}</b>${rows.map(([k, v]) => `<div><span class="lg-k">${esc(k)}</span> ${esc(v)}</div>`).join('')}</div>`;
+    keyBody.innerHTML = col('Offense', OFFENSE_KEY) + col('Defense', DEFENSE_KEY);
+  }
   const dlg = $('lib-dialog');
   const st = { collection: 'playbook', category: '', beat: '', text: '', sel: null, flip: false };
 

@@ -51,7 +51,7 @@ Opening `/playbook/?debug` exposes `window.__playbook` for automated browser che
 
 ## Defense calls
 
-Every defense has a call (a number and a dog breed, like "3 Bulldog") that says what coverage it is and who rushes. Rushers always start in their coverage spot and go on a 5 count.
+Every defense has a call (a number and a dog breed, like "3 Bulldog") that says what coverage it is and who rushes. Rushers always start in their coverage spot and go on a 5 count. V rushes first on every call except Pitbull, where S is the blitzer.
 
 | Call | Coverage | Rusher(s) |
 |---|---|---|
@@ -62,7 +62,7 @@ Every defense has a call (a number and a dog breed, like "3 Bulldog") that says 
 | 1 Husky | Man, all six eligibles covered (S on the center) | V |
 | 3 Wolves | Cover 3, two edge rushers | V and N |
 | 2 Akita | Cover 2, push and mirror | V pushes, L mirrors |
-| 1 Pitbull | Man peel | V, and M who peels onto the back |
+| 1 Pitbull | Man, safety blitz (M soft over the middle) | S |
 | 4 Shepherd | Goal line lanes (four across) | V |
 
 The number is the coverage family: 1 = man, 2 = two deep, 3 = three deep, 4 = four deep or across. The name says which version and who rushes.

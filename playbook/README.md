@@ -56,11 +56,11 @@ Every defense has a one-word call (a dog breed) that says what coverage it is an
 | Call | Coverage | Rusher(s) |
 |---|---|---|
 | Bulldog | Cover 3 | F, from the middle |
-| Husky | Cover 2 | F, from the middle |
-| Boxer | Quarters | F, from the middle |
-| Shepherd | Man, free safety | G |
-| Wolves | Cover 3 | D and G, both edges |
-| Hounds | Cover 2 | G pushes, C mirrors |
-| Terrier | Man, free safety | G, and C who peels onto the back |
-| Ghost | Looks Cover 2, plays Cover 3 | G |
-| Kennel | Goal line lanes | G |
+| Mastiff | Cover 2 | F, from the middle |
+| Rottweiler | Quarters | F, from the middle |
+| Doberman | Man, free safety | G |
+| Wolfhound | Cover 3 | D and G, both edges |
+| Akita | Cover 2 | G pushes, C mirrors |
+| Pitbull | Man, free safety | G, and C who peels onto the back |
+| Coyote | Looks Cover 2, plays Cover 3 | G |
+| Shepherd | Goal line lanes | G |

@@ -583,7 +583,8 @@ export const ENTRIES = [
       'S and N take the deep halves. W and M share the hooks, and R drops from the flat to the right hook.',
       'V is the push rusher: attack the QB and force him left.',
       'L is the mirror rusher: stay level with the QB, stay wide and do not let him run, then close in.',
-      'Weak spots: the flats are empty after the rush. W and R break out for the quick out.',
+      'When a corner rushes, the linebacker on that side floats into the corner\'s flat (dashed arrow, Float). W takes the left flat and M slides over to cover the left hook.',
+      'Weak spots: the right flat is open after the push rush. R breaks out for the quick out.',
     ],
     beats: ['Cover 2', 'Blitz'],
     off: '2x2',
@@ -596,6 +597,7 @@ export const ENTRIES = [
     ],
     droutes: [
       ['L', 'pts', { pts: [[2, -3], [7, -6], [12.5, -9]], end: 'arrow', label: 'Mirror' }],
+      ['W', 'pts', { pts: [[-7, -1]], dash: true, end: 'arrow', label: 'Float' }],
       ['V', 'pts', { pts: [[-6, -5.5], [-12.5, -9]], end: 'arrow', label: 'Push' }],
     ],
   },

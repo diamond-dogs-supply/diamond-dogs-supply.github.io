@@ -66,3 +66,5 @@ Every defense has a one-word call (a dog breed) that says what coverage it is an
 | Shepherd | Goal line lanes | G |
 
 **Defensive philosophy: bend, do not break.** Linebackers (W, M, N, V) cover the middle tight. We give up the flats and short throws to the sideline, and tackle them. Nothing deep, nothing through the middle. In Cover 2 the corners (L, R) start in the flat but bail to the deep outside hole if their man goes vertical, then come back to the flat.
+
+**Corner rush rule.** If a corner (L or R) rushes, the linebacker on that side floats over into the corner's flat, and the middle linebacker slides over to cover the vacated hook. Only Akita sends a corner today.

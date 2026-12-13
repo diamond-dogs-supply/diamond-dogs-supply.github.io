@@ -304,19 +304,19 @@ export const ENTRIES = [
   },
   {
     id: 'p-02', num: 2, kind: 'play', cat: 'Offense', name: 'Hook and ladder',
-    short: 'Quick throw left, then a lateral. Y slants in and catches, H crosses behind him on a slant and takes the pitch. Needs a league that allows a lateral past the line.',
+    short: 'Quick throw left, then a pitch. X runs a curl and catches, H crosses behind him on a slant and takes the lateral. Needs a league that allows a lateral past the line.',
     points: [
-      '1. Y runs a quick slant and catches the ball at 4 yards (a one-step throw, look left first).',
-      '2. H slants the other way across the field, runs behind Y and takes the lateral (the dashed line), then runs up the field.',
-      '3. The defenders close on Y, so H is open going full speed. If Y is wide open, he just keeps it.',
-      'X and Z run go routes to pull the corners deep. F stays home.',
+      '1. X runs up 6 yards and curls back to the QB. Throw it quick, look left first.',
+      '2. H slants all the way across the field, runs behind X and takes the lateral (the dashed line), then turns upfield.',
+      '3. The defenders close on X, so H is open going full speed. If X is wide open, he just keeps it.',
+      'Z runs a go to pull the safety. Y stays in to block the lane (no route), and F stays home.',
     ],
     beats: ['Cover 3', 'Zone', 'Cover 2'],
     off: '2x2',
     routes: [
-      ['Y', 'pts', { pts: [[1.5, 2], [3, 4.5], [7, 4]], pitch: 2, order: 1 }],
-      ['H', 'pts', { pts: [[-4, 2], [-7.5, 4], [-7.5, 10], [-7.5, 18]], order: 2 }],
-      ['X', 'go', { depth: 20 }], ['Z', 'go', { depth: 20 }],
+      ['X', 'pts', { pts: [[0.5, 6], [2.5, 4.6], [6.5, 4.5]], pitch: 2, order: 1 }],
+      ['H', 'pts', { pts: [[-8, 2], [-14.5, 5], [-14.5, 12], [-14.5, 19]], order: 2 }],
+      ['Z', 'go', { depth: 20 }],
     ],
   },
   {

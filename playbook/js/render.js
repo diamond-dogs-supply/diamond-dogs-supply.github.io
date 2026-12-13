@@ -8,14 +8,14 @@ export const THEMES = {
   screen: {
     page: '#14391a', field: '#2e7d32', border: '#ffffff', line: 'rgba(255,255,255,0.35)',
     tick: 'rgba(255,255,255,0.5)', num: 'rgba(255,255,255,0.6)', los: '#ffffff',
-    offFill: '#ffffff', offStroke: '#10202b', offText: '#10202b', def: '#ff7b7b', halo: 'rgba(0,0,0,0.55)',
+    offFill: '#ffffff', offStroke: '#10202b', offText: '#10202b', def: '#d62839', defText: '#ffffff', halo: 'rgba(0,0,0,0.55)',
     routeO: '#ffe066', routeD: '#ffb3b3', primary: '#ff4d4d', hot: '#ff9f1c', badgeFill: '#10202b', badgeText: '#ffffff',
     chip: 'rgba(16,32,43,0.88)', chipText: '#ffffff', sel: '#4dd0e1',
   },
   print: {
     page: '#ffffff', field: '#ffffff', border: '#222222', line: '#d6d6d6',
     tick: '#9a9a9a', num: '#8a8a8a', los: '#222222',
-    offFill: '#ffffff', offStroke: '#111111', offText: '#111111', def: '#b00020', halo: 'rgba(255,255,255,0.9)',
+    offFill: '#ffffff', offStroke: '#111111', offText: '#111111', def: '#b00020', defText: '#ffffff', halo: 'rgba(255,255,255,0.9)',
     routeO: '#111111', routeD: '#b00020', primary: '#d62828', hot: '#e67700', badgeFill: '#ffffff', badgeText: '#111111',
     chip: '#111111', chipText: '#ffffff', sel: '#0097a7',
   },
@@ -162,7 +162,7 @@ function drawRoute(play, route, opts, th, selected, ptsOverride) {
     out += `<circle cx="${f(bx)}" cy="${f(by)}" r="${f(rad)}" fill="${isPrimary ? color : th.badgeFill}" stroke="${color}" stroke-width="${f(0.14 * K)}"/>`;
     out += `<text x="${f(bx)}" y="${f(by + 0.36 * K)}" text-anchor="middle" font-family="${FONT}" font-size="${f(0.95 * K)}" font-weight="700" fill="${isPrimary ? '#ffffff' : th.badgeText}">${route.order}</text>`;
   }
-  if (route.label && player && player.side === 'D') {
+  if (route.label && route.kind !== 'zone' && opts.labels !== false && player && player.side === 'D') {
     // a rusher's tag ("Rush 5", "Peel") beside the middle of his line
     const mid = pts[Math.floor((pts.length - 1) / 2)];
     const nxt = pts[Math.floor((pts.length - 1) / 2) + 1] || tip;
@@ -222,7 +222,7 @@ function drawZone(play, route, g, opts, th, selected) {
   }
   const hit = opts.editor ? ` data-rid="${esc(route.id)}" style="cursor:pointer"` : '';
   under += `<ellipse cx="${f(zp.cx)}" cy="${f(zp.cy)}" rx="${f(rx)}" ry="${f(ry)}" fill="${color}" fill-opacity="0.17" stroke="${color}" stroke-width="${f(sw)}" stroke-dasharray="${f(0.9 * K)} ${f(0.5 * K)}"${hit}/>`;
-  if (route.label) {
+  if (route.label && opts.labels !== false) {
     const size = Math.max(0.6, Math.min(1.05 * K, (rx * 1.7) / (route.label.length * 0.6)));
     // keep the name clear of the defender's badge when he stands in his own zone
     const own = findPlayer(play, route.playerId);
@@ -253,7 +253,7 @@ function drawPlayer(p, g, th, opts) {
     // a defender is a solid badge with his letter, so he reads as clearly as the offense circles
     const h = 1.1 * K;
     out += `<rect x="${f(cx - h)}" y="${f(cy - h)}" width="${f(2 * h)}" height="${f(2 * h)}" rx="${f(0.45 * K)}" fill="${th.def}" stroke="${th.halo}" stroke-width="${f(0.16 * K)}"/>`;
-    out += `<text x="${f(cx)}" y="${f(cy + (small ? 0.3 : 0.4) * K)}" text-anchor="middle" font-family="${FONT}" font-size="${f((small ? 0.8 : 1.15) * K)}" font-weight="700" fill="#ffffff" style="pointer-events:none">${label}</text>`;
+    out += `<text x="${f(cx)}" y="${f(cy + (small ? 0.3 : 0.4) * K)}" text-anchor="middle" font-family="${FONT}" font-size="${f((small ? 0.8 : 1.15) * K)}" font-weight="700" fill="${th.defText}" style="pointer-events:none">${label}</text>`;
   }
   return out + '</g>';
 }

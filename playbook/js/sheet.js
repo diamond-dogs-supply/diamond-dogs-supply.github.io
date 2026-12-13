@@ -41,6 +41,7 @@ export const SHEET_DEFAULT = Object.freeze({
   border: true,
   crop: true,
   order: true,
+  labels: true, // zone names and rush tags (Hook, Bail, Push...)
   primary: false, // highlight read number 1
   hot: true, // show HOT tags
   fit: true, // trim the empty field past the deepest route (needs crop)
@@ -84,6 +85,7 @@ export function normLayout(raw = {}) {
     border: raw.border === undefined ? d.border : !!raw.border,
     crop: raw.crop === undefined ? d.crop : !!raw.crop,
     order: raw.order === undefined ? d.order : !!raw.order,
+    labels: raw.labels === undefined ? d.labels : !!raw.labels,
     primary: raw.primary === undefined ? d.primary : !!raw.primary,
     hot: raw.hot === undefined ? d.hot : !!raw.hot,
     fit: raw.fit === undefined ? d.fit : !!raw.fit,
@@ -221,6 +223,7 @@ function cellSVG(playIn, n, L, aspect, cellW) {
     theme: 'print',
     show: L.show,
     order: L.order,
+    labels: L.labels,
     primary: L.primary,
     hot: L.hot,
     crop: L.crop,
@@ -260,7 +263,7 @@ export function sheetHTML(playsIn, layoutIn) {
       const cards = [];
       for (let j = i; j < Math.min(plays.length, i + g.perPage); j += g.perCard) {
         const inner = plays.slice(j, Math.min(plays.length, j + g.perCard)).map((p, k) => cell(p, j + k + 1)).join('');
-        cards.push(`<div class="card" style="width:${g.cardW}in;height:${g.cardH}in;${cellStyle}">${inner}</div>`);
+        cards.push(`<div class="cut-card" style="width:${g.cardW}in;height:${g.cardH}in;${cellStyle}">${inner}</div>`);
       }
       const style = `width:${L.pageW}in;height:${round(L.pageH - 0.02)}in;padding:${L.margin}in;gap:${L.gap}in;grid-template-columns:repeat(${g.cardCols},${g.cardW}in);grid-auto-rows:${g.cardH}in;justify-content:center;align-content:center`;
       pages.push(`<section class="sheet-page cards" style="${style}">${cards.join('')}</section>`);

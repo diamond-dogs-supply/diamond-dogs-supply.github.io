@@ -108,7 +108,7 @@ function allPlays() {
 function renderField() {
 	const g = geom(ed.play);
 	svg.setAttribute('viewBox', g.vb);
-	svg.innerHTML = svgInner(ed.play, { theme: 'screen', show: ed.ui.show, order: ed.ui.order, primary: ed.ui.primary, hot: ed.ui.hot, editor: !readOnly, sel: ed.ui.sel, draw: ed.ui.draw });
+	svg.innerHTML = svgInner(ed.play, { theme: 'screen', show: ed.ui.show, order: ed.ui.order, labels: ed.ui.labels, primary: ed.ui.primary, hot: ed.ui.hot, editor: !readOnly, sel: ed.ui.sel, draw: ed.ui.draw });
 }
 
 function toField(e) {
@@ -132,6 +132,12 @@ svg.addEventListener('pointerdown', (e) => {
 	const pos = toField(e);
 	if (!pos) return;
 	const t = e.target;
+	if (ed.ui.place && ed.ui.sel.playerId) {
+		// "Place zone": this click is where the selected defender ends up
+		ed.placeZone(ed.ui.sel.playerId, pos.x, pos.y);
+		e.preventDefault();
+		return;
+	}
 	const isDouble = lastTap && e.timeStamp - lastTap.t < 350 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 14;
 	lastTap = { t: e.timeStamp, x: e.clientX, y: e.clientY };
 	if (isDouble && !(t.closest && t.closest('[data-pid]'))) {
@@ -247,7 +253,8 @@ document.addEventListener('keydown', (e) => {
 	}
 	if (typing || readOnly || mod) return;
 	if (e.key === 'Escape') {
-		if (ed.ui.draw) ed.setDraw(false);
+		if (ed.ui.place) ed.setPlace(false);
+		else if (ed.ui.draw) ed.setDraw(false);
 		else if (ed.ui.sel.point !== null) ed.selectPoint(null);
 		else ed.clearSelection();
 		return;
@@ -332,6 +339,8 @@ function inspectorHTML() {
 	h += `<div class="seg wide">${tabs.map(([k, name]) => `<button type="button" data-act="kind" data-kind="${k}" class="${kind === k ? 'on' : ''}">${name}</button>`).join('')}</div>`;
 	if (kind === 'zone') {
 		h += zoneChips(route);
+		h += `<div class="btns place-row"><button type="button" data-act="place" class="${ed.ui.place ? 'chip on' : 'primary'}">${ed.ui.place ? 'Click the field... (Esc cancels)' : (route ? 'Move zone: click the field' : 'Place zone: click the field')}</button></div>
+		<p class="muted">He starts where he stands. The arrow shows him moving into the zone you place.</p>`;
 		if (!route) return h + '<p class="muted" style="margin-top:12px">No zone yet. Pick a coverage above, or use Draw zones for this look under Formations &amp; players to do the whole defense at once.</p>';
 		return h + zoneControls(route);
 	}
@@ -381,6 +390,7 @@ inspector.addEventListener('click', (e) => {
 		case 'add-point': if (route) ed.addPointAuto(route.id); break;
 		case 'del-point': if (route && sel.point !== null) ed.deletePoint(route.id, sel.point); break;
 		case 'draw': ed.setDraw(!ed.ui.draw); break;
+		case 'place': ed.setPlace(!ed.ui.place); break;
 		case 'reset': if (route) ed.resetRoute(route.id); break;
 		case 'remove-route': if (route) ed.removeRoute(route.id); break;
 		default: break;
@@ -471,6 +481,7 @@ bindLive($('play-tags'), (v) => ed.setMeta('tags', v));
 $('show-primary').addEventListener('change', (e) => ed.setPrimary(e.target.checked));
 $('show-hot').addEventListener('change', (e) => ed.setHot(e.target.checked));
 $('show-order').addEventListener('change', (e) => ed.setOrder(e.target.checked));
+$('show-labels').addEventListener('change', (e) => ed.setLabels(e.target.checked));
 $('snap').addEventListener('change', (e) => ed.setSnap(e.target.checked));
 for (const b of document.querySelectorAll('[data-show]')) b.addEventListener('click', () => ed.setShow(b.dataset.show));
 
@@ -519,6 +530,7 @@ $('plays-list').addEventListener('click', (e) => {
 
 function hintText() {
 	if (readOnly) return 'Viewing a shared play. Choose "Edit a copy" to change it, or print, save, or export it as is.';
+	if (ed.ui.place) return 'Placing a zone: click the field where this defender should end up. Press Esc to cancel.';
 	if (ed.ui.draw) return 'Drawing: click the field to add points. Press Esc or Done drawing when finished.';
 	const sr = ed.selectedRoute();
 	if (sr && sr.kind === 'zone') return 'Drag the ellipse to move the zone, or the square handles to resize it. Press Delete to remove it.';
@@ -534,6 +546,7 @@ function renderPanels() {
 	for (const b of document.querySelectorAll('[data-show]')) b.classList.toggle('on', b.dataset.show === ed.ui.show);
 	$('snap').checked = ed.ui.snap;
 	$('show-order').checked = ed.ui.order;
+	$('show-labels').checked = ed.ui.labels;
 	$('show-primary').checked = ed.ui.primary;
 	$('show-hot').checked = ed.ui.hot;
 	const off = ed.play.players.filter((p) => p.side === 'O').length;
@@ -565,7 +578,7 @@ $('btn-mirror').addEventListener('click', () => ed.mirror());
 
 function buildSheet(play) {
 	const notes = play.notes ? `<p class="sheet-notes">${esc(play.notes)}</p>` : '';
-	return `<section class="sheet"><div class="sheet-fig">${playToSVG(play, { theme: 'print', show: ed.ui.show, order: ed.ui.order })}</div>${notes}</section>`;
+	return `<section class="sheet"><div class="sheet-fig">${playToSVG(play, { theme: 'print', show: ed.ui.show, order: ed.ui.order, labels: ed.ui.labels })}</div>${notes}</section>`;
 }
 
 function printPlays(plays) {
@@ -599,7 +612,7 @@ $('btn-png').addEventListener('click', async () => {
 		const g = geom(ed.play);
 		const w = 1600;
 		const h = Math.round((w * g.vbH) / g.vbW);
-		const markup = playToSVG(ed.play, { theme: 'print', show: ed.ui.show, order: ed.ui.order, primary: ed.ui.primary, hot: ed.ui.hot, widthPx: w });
+		const markup = playToSVG(ed.play, { theme: 'print', show: ed.ui.show, order: ed.ui.order, labels: ed.ui.labels, primary: ed.ui.primary, hot: ed.ui.hot, widthPx: w });
 		downloadBlob(await svgToPngBlob(markup, w, h), `${slug(ed.play.name)}.png`);
 	} catch (err) {
 		toast(err.message || 'PNG export failed');

@@ -575,7 +575,7 @@ test('cut-out cards: wristband cards on letter landscape', () => {
   const plays = Array.from({ length: 18 }, (_, i) => newPlay('P' + i));
   const html = sheetHTML(plays, L);
   assert.equal((html.match(/class="sheet-page cards"/g) || []).length, 2); // 18 plays -> 2 pages
-  assert.equal((html.match(/class="card"/g) || []).length, 4 + 1); // 16 on page one, 2 on page two (one card)
+  assert.equal((html.match(/class="cut-card"/g) || []).length, 4 + 1); // 16 on page one, 2 on page two (one card)
   assert.match(pageStyle(L), /11in 8\.5in/);
   assert.equal(normLayout({ mode: 'cards' }).mode, 'cards');
 });
@@ -589,4 +589,29 @@ test('stretching sideways never puts a player off the field, and trimmed cells f
   const vbx = Number(/viewBox="(-?[0-9.]+)/.exec(svg)[1]);
   const grass = /<rect x="(-?[0-9.]+)" y="[0-9.]+" width="[0-9.]+" height="[0-9.]+" fill="#ffffff" stroke/.exec(svg);
   assert.ok(grass && Number(grass[1]) < vbx, 'the grass starts left of the visible area');
+});
+
+test('place zone: a defender starts where he stands and moves into the zone you click; labels can be hidden', () => {
+  const ed = new Editor(newPlay('t'));
+  ed.applyFormation('D', 'cover3');
+  const w = ed.play.players.find((p) => p.side === 'D' && p.label === 'W');
+  ed.select(w.id, 'zone');
+  ed.setPlace(true);
+  assert.equal(ed.ui.place, true);
+  ed.placeZone(w.id, 6, 16);
+  assert.equal(ed.ui.place, false, 'one click places it and ends the mode');
+  const z = findRoute(ed.play, w.id, 'zone');
+  assert.ok(z && z.zone, 'a zone was made');
+  assert.equal(z.end, 'arrow', 'a zone away from the defender shows the move with an arrow');
+  const c = routeStart(ed.play, z);
+  assert.ok(Math.abs(c.x + z.points[0].x - 6) < 1.5 && Math.abs(c.y + z.points[0].y - 16) < 1.5, 'zone centre is where you clicked');
+  ed.undo();
+  assert.equal(findRoute(ed.play, w.id, 'zone'), ed.play.routes.find((r) => r.playerId === w.id && r.kind === 'zone') || null);
+  // labels toggle
+  const play = ed.play;
+  ed.applyCoverageZones('cover3');
+  const on = playToSVG(play, { theme: 'print' });
+  const off = playToSVG(play, { theme: 'print', labels: false });
+  assert.ok(on.includes('>Hook<') || on.includes('>Flat<'), 'zone names show by default');
+  assert.ok(!off.includes('>Hook<') && !off.includes('>Flat<'), 'zone names hide with labels: false');
 });

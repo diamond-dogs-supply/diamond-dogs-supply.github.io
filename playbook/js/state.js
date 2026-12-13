@@ -31,7 +31,7 @@ export function closestOnSegment(a, b, p) {
 export class Editor {
   constructor(play) {
     this.play = play;
-    this.ui = { sel: { playerId: null, kind: 'route', point: null }, show: 'all', snap: true, draw: false, order: true, primary: false, hot: true };
+    this.ui = { sel: { playerId: null, kind: 'route', point: null }, show: 'all', snap: true, draw: false, order: true, primary: false, hot: true, labels: true, place: false };
     this.undoStack = [];
     this.redoStack = [];
     this.listeners = new Set();
@@ -119,6 +119,7 @@ export class Editor {
     this.gesture = null;
     this.ui.sel = { playerId: null, kind: 'route', point: null };
     this.ui.draw = false;
+    this.ui.place = false;
     this.emit('full');
   }
 
@@ -127,6 +128,7 @@ export class Editor {
     if (s.playerId && !findPlayer(this.play, s.playerId)) {
       this.ui.sel = { playerId: null, kind: 'route', point: null };
       this.ui.draw = false;
+      this.ui.place = false;
       return;
     }
     const sp = s.playerId && findPlayer(this.play, s.playerId);
@@ -185,12 +187,14 @@ export class Editor {
     const p = this.player(playerId);
     this.ui.sel = { playerId, kind: p ? this.defaultKind(p, kind) : kind || 'route', point: null };
     this.ui.draw = false;
+    this.ui.place = false;
     this.emit('full');
   }
 
   clearSelection() {
     this.ui.sel = { playerId: null, kind: this.ui.sel.kind, point: null };
     this.ui.draw = false;
+    this.ui.place = false;
     this.emit('full');
   }
 
@@ -199,6 +203,7 @@ export class Editor {
     if (p && !kindsFor(p.side).includes(kind)) return;
     this.ui.sel = { ...this.ui.sel, kind, point: null };
     this.ui.draw = false;
+    this.ui.place = false;
     this.emit('full');
   }
 
@@ -228,6 +233,45 @@ export class Editor {
   setOrder(on) {
     this.ui.order = !!on;
     this.emit('full');
+  }
+
+  setLabels(on) {
+    this.ui.labels = !!on;
+    this.emit('full');
+  }
+
+  // "Place zone" mode: the next click on the field says where the selected defender ends up.
+  setPlace(on) {
+    const p = this.player(this.ui.sel.playerId);
+    this.ui.place = !!on && !!p && p.side === 'D';
+    this.ui.draw = false;
+    this.emit('full');
+  }
+
+  // Puts a defender's zone where you clicked. He starts where he stands and the
+  // line with an arrow shows him moving into it. Makes the zone first if he has none.
+  placeZone(playerId, ax, ay) {
+    this.commit(() => {
+      const p = this.player(playerId);
+      if (!p || p.side !== 'D') return;
+      let r = findRoute(this.play, playerId, 'zone');
+      if (!r) {
+        r = this.ensureRoute(playerId, 'zone');
+        this.applyZone(r, 'z-hook');
+      }
+      this.movePoint(r.id, 0, ax, ay);
+      this.autoArrow(r);
+      this.ui.sel = { playerId, kind: 'zone', point: null };
+      this.ui.place = false;
+    });
+  }
+
+  // A zone that is not around the defender gets an arrow so it reads as "moves into the zone".
+  autoArrow(r) {
+    if (r.kind !== 'zone' || !r.zone || r.end !== 'none') return;
+    const p = this.player(r.playerId);
+    const c = zoneCenter(this.play, r);
+    if (p && c && Math.hypot((p.x - c.x) / r.zone.rx, (p.y - c.y) / r.zone.ry) > 1.05) r.end = 'arrow';
   }
 
   setSnap(on) {
@@ -289,6 +333,7 @@ export class Editor {
       this.play.players.sort((a, b) => (a.side === b.side ? 0 : a.side === 'O' ? -1 : 1));
       this.ui.sel = { playerId: p.id, kind: 'route', point: null };
       this.ui.draw = false;
+      this.ui.place = false;
       return p;
     });
   }
@@ -337,6 +382,7 @@ export class Editor {
         this.applyZone(r, ZONE_MAP[presetId] ? presetId : 'custom');
         this.ui.sel = { playerId, kind, point: null };
         this.ui.draw = false;
+        this.ui.place = false;
         return;
       }
       if (presetId === 'custom') {
@@ -363,6 +409,7 @@ export class Editor {
       }
       this.ui.sel = { playerId, kind, point: null };
       this.ui.draw = false;
+      this.ui.place = false;
     });
   }
 
@@ -453,6 +500,7 @@ export class Editor {
     }
     r.points[idx] = { x: r1(a.x - s.x), y: r1(a.y - s.y) };
     r.edited = true;
+    this.autoArrow(r);
     this.emit('live');
   }
 

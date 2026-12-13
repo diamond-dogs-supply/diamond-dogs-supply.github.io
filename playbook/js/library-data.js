@@ -448,7 +448,7 @@ export const ENTRIES = [
     points: [
       '1. Trips left: X, H and Y. Z is alone in the slot on the right. Q is in shotgun with F on his right.',
       '2. The snap goes directly to F (the short dashed line from C), not to Q.',
-      '3. X motions across behind the backfield on the end around, takes the handoff from F behind the line, and throws a forward pass from behind the line.',
+      '3. F swings to the left. X runs the end around behind F, takes the handoff from him behind the line, and throws a forward pass from behind the line.',
       '4. Q slips out to the right and runs up the sideline outside Z. The long dashed line is the throw.',
       '5. Z runs a slant to pull the underneath defenders in. Y runs deep up the middle and H runs a hitch on the left.',
       'Check that your league allows a snap to a back and Q catching after a handoff.',
@@ -457,7 +457,8 @@ export const ENTRIES = [
     off: '2x2', at: { H: [-11, -1], Z: [7, -1] },
     routes: [
       ['C', 'pts', { pts: [[3, -4.5]], dash: true }],
-      ['X', 'pts', { pts: [[3, -4], [9, -7], [16.5, -6.5], [27, 14]], pitch: 3 }],
+      ['F', 'pts', { pts: [[-2, 1.5], [-6, 1], [-9, 0.5]] }],
+      ['X', 'pts', { pts: [[3, -4], [7, -6.5], [9.5, -6.5], [27, 14]], pitch: 3 }],
       ['Q', 'pts', { pts: [[2.5, 2], [10, 2.5], [14, 8], [13, 19]] }],
       ['Z', 'slant', { depth: 3, length: 4 }],
       ['Y', 'go', { depth: 22 }], ['H', 'hitch', { depth: 6 }],

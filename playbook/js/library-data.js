@@ -304,20 +304,19 @@ export const ENTRIES = [
   },
   {
     id: 'p-02', num: 2, kind: 'play', cat: 'Offense', name: 'Hook and ladder',
-    short: 'Left side trick play. Y catches a hook, then laterals to X, who is sprinting underneath and up the field. Needs a league that allows a lateral past the line.',
+    short: 'Quick throw left, then a lateral. Y slants in and catches, H crosses behind him on a slant and takes the pitch. Needs a league that allows a lateral past the line.',
     points: [
-      '1. Y runs up 9 yards and turns back to the QB, then catches the ball (the dashed line is his lateral).',
-      '2. X runs under Y on a shallow angle, takes the lateral from behind him and runs up the left side.',
-      '3. The defenders sink on Y\'s catch, so X is open running full speed. If X is covered, Y keeps it for the first down.',
-      'H seam and Z go keep the safeties home. F swings left as the outlet. Look left first.',
+      '1. Y runs a quick slant and catches the ball at 4 yards (a one-step throw, look left first).',
+      '2. H slants the other way across the field, runs behind Y and takes the lateral (the dashed line), then runs up the field.',
+      '3. The defenders close on Y, so H is open going full speed. If Y is wide open, he just keeps it.',
+      'X and Z run go routes to pull the corners deep. F stays home.',
     ],
     beats: ['Cover 3', 'Zone', 'Cover 2'],
     off: '2x2',
     routes: [
-      ['Y', 'pts', { pts: [[1, 9], [3.8, 7.6], [0.6, 7.6]], pitch: 2, order: 1 }],
-      ['X', 'pts', { pts: [[3, 2.5], [6, 6], [6.8, 8], [6.8, 14], [6.8, 18]], order: 2 }],
-      ['H', 'seam', { depth: 16 }], ['Z', 'go', { depth: 20 }],
-      ['F', 'swing', { order: 3, hot: true, flip: true }],
+      ['Y', 'pts', { pts: [[1.5, 2], [3, 4.5], [7, 4]], pitch: 2, order: 1 }],
+      ['H', 'pts', { pts: [[-4, 2], [-7.5, 4], [-7.5, 10], [-7.5, 18]], order: 2 }],
+      ['X', 'go', { depth: 20 }], ['Z', 'go', { depth: 20 }],
     ],
   },
   {

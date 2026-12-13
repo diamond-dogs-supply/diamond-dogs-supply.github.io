@@ -67,6 +67,7 @@ export function makeRoute(playerId, kind) {
     curve: false,
     dash: kind === 'motion',
     hot: false,
+    pitch: 0, // 0, or how many route points are solid before the line turns dashed (a lateral or pass after a catch)
     end: kind === 'zone' ? 'none' : 'arrow',
     color: null,
     order: 0,
@@ -176,12 +177,14 @@ export function validatePlay(raw) {
     route.curve = !!rr.curve;
     route.dash = rr.dash === undefined ? kind === 'motion' : !!rr.dash;
     route.hot = kind !== 'zone' && !!rr.hot;
+    route.pitch = 0;
     route.end = END_STYLES.includes(rr.end) ? rr.end : route.end;
     route.color = isColor(rr.color) ? rr.color : null;
     route.order = Math.round(clamp(num(rr.order, 0), 0, 9));
     route.points = (Array.isArray(rr.points) ? rr.points : [])
       .slice(0, MAX_POINTS)
       .map((pt) => ({ x: r1(clamp(num(pt && pt.x, 0), -120, 120)), y: r1(clamp(num(pt && pt.y, 0), -120, 120)) }));
+    route.pitch = kind === 'route' ? Math.round(clamp(num(rr.pitch, 0), 0, route.points.length)) : 0;
     if (kind === 'zone') {
       if (!route.points.length) continue; // a zone needs its centre
       route.points = route.points.slice(0, 1);

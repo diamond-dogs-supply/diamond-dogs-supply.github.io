@@ -33,6 +33,7 @@ export function pack(play) {
         r.points.flatMap((pt) => [pt.x, pt.y]),
         r.zone ? [r.zone.rx, r.zone.ry] : 0,
         r.label || '',
+        r.pitch || 0,
       ]),
   };
 }
@@ -63,6 +64,7 @@ export function unpack(d) {
         curve: !!(flags & 2),
         dash: !!(flags & 4),
         hot: !!(flags & 8),
+        pitch: r[13] | 0,
         end: r[7],
         color: r[8] || null,
         order: r[9],

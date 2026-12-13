@@ -142,7 +142,15 @@ function drawRoute(play, route, opts, th, selected, ptsOverride) {
   if (selected && opts.editor) {
     out += `<path d="${pathD(line, route.curve)}" fill="none" stroke="${th.sel}" stroke-opacity="0.45" stroke-width="${f(width + 0.6)}" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
-  out += `<path d="${pathD(line, route.curve)}" fill="none" stroke="${color}" stroke-width="${f(width)}" stroke-linecap="round" stroke-linejoin="round"${dash}/>`;
+  const cut = route.pitch > 0 && route.pitch <= line.length - 2 ? route.pitch : 0;
+  if (cut) {
+    // solid up to the catch, then dashed: the ball moving (a lateral or a pass)
+    const dashed = ` stroke-dasharray="${f(0.9 * K)} ${f(0.6 * K)}"`;
+    out += `<path d="${pathD(line.slice(0, cut + 1), route.curve)}" fill="none" stroke="${color}" stroke-width="${f(width)}" stroke-linecap="round" stroke-linejoin="round"${dash}/>`;
+    out += `<path d="${pathD(line.slice(cut), route.curve)}" fill="none" stroke="${color}" stroke-width="${f(width)}" stroke-linecap="round" stroke-linejoin="round"${dashed}/>`;
+  } else {
+    out += `<path d="${pathD(line, route.curve)}" fill="none" stroke="${color}" stroke-width="${f(width)}" stroke-linecap="round" stroke-linejoin="round"${dash}/>`;
+  }
   if (route.end === 'arrow') {
     const base = { x: tip.x - dir.x * K, y: tip.y - dir.y * K };
     const nx = -dir.y;

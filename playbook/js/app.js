@@ -368,6 +368,7 @@ function inspectorHTML() {
 	h += `<div class="btns">
 		<button type="button" data-act="add-point" ${route.points.length >= 12 ? 'disabled' : ''}>Add point</button>
 		<button type="button" data-act="del-point" ${sp === null ? 'disabled' : ''}>Delete point</button>
+		<button type="button" data-act="pitch" ${sp === null || sp >= route.points.length - 1 ? 'disabled' : ''} title="Select a dot, then press this: the line after that dot is dashed, for a lateral or a pass after the catch">${route.pitch === (sp === null ? -1 : sp + 1) ? 'Make solid again' : 'Dash after this dot'}</button>
 		<button type="button" data-act="draw" class="${ed.ui.draw ? 'chip on' : ''}">${ed.ui.draw ? 'Done drawing' : 'Draw'}</button>
 		<button type="button" data-act="reset" ${pr && route.edited ? '' : 'disabled'}>Reset to preset</button>
 		<button type="button" data-act="remove-route" class="danger">Remove ${kind === 'motion' ? 'motion' : 'route'}</button>
@@ -391,6 +392,7 @@ inspector.addEventListener('click', (e) => {
 		case 'del-point': if (route && sel.point !== null) ed.deletePoint(route.id, sel.point); break;
 		case 'draw': ed.setDraw(!ed.ui.draw); break;
 		case 'place': ed.setPlace(!ed.ui.place); break;
+		case 'pitch': if (route && sel.point !== null) ed.updateRoute(route.id, { pitch: route.pitch === sel.point + 1 ? 0 : sel.point + 1 }); break;
 		case 'reset': if (route) ed.resetRoute(route.id); break;
 		case 'remove-route': if (route) ed.removeRoute(route.id); break;
 		default: break;

@@ -615,3 +615,16 @@ test('place zone: a defender starts where he stands and moves into the zone you 
   assert.ok(on.includes('>Hook<') || on.includes('>Flat<'), 'zone names show by default');
   assert.ok(!off.includes('>Hook<') && !off.includes('>Flat<'), 'zone names hide with labels: false');
 });
+
+test('a route can switch to a dashed lateral after a catch and survives validation', async () => {
+  const { makeRoute, validatePlay } = await import('../js/model.js');
+  const { playToSVG } = await import('../js/render.js');
+  const { playFor } = await import('../js/library.js');
+  const play = playFor('p-02');
+  const x = play.routes.find((r) => r.pitch > 0);
+  assert.ok(x, 'hook and ladder has a lateral segment');
+  const again = validatePlay(JSON.parse(JSON.stringify(play)));
+  assert.equal(again.routes.find((r) => r.id === x.id).pitch, x.pitch);
+  assert.ok(/stroke-dasharray/.test(playToSVG(play, {})));
+  assert.equal(makeRoute('X', 'route').pitch, 0);
+});

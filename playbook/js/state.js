@@ -441,6 +441,7 @@ export class Editor {
     if ('end' in patch && END_STYLES.includes(patch.end)) out.end = patch.end;
     if ('color' in patch) out.color = ROUTE_COLORS.includes(patch.color) ? patch.color : null;
     if ('order' in patch) out.order = Math.round(clamp(Number(patch.order) || 0, 0, 9));
+    if ('pitch' in patch) out.pitch = Math.round(clamp(Number(patch.pitch) || 0, 0, 12));
     return out;
   }
 

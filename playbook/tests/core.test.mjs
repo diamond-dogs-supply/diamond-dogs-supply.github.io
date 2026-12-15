@@ -628,3 +628,17 @@ test('a route can switch to a dashed lateral after a catch and survives validati
   assert.ok(/stroke-dasharray/.test(playToSVG(play, {})));
   assert.equal(makeRoute('X', 'route').pitch, 0);
 });
+
+test('wristband cards can repeat the same card on every cut-out and start at a chosen number', async () => {
+  const { sheetHTML, layoutSheet } = await import('../js/sheet.js');
+  const { playFor } = await import('../js/library.js');
+  const plays = ['p-02', 'p-11', 'p-12', 'p-08'].map(playFor);
+  const layout = { preset: 'letter-l', mode: 'cards', cardW: 5, cardH: 2.75, cols: 2, rows: 2, gap: 0.2, title: false, repeat: true, startAt: 9 };
+  const g = layoutSheet(layout);
+  assert.equal(g.cardCols * g.cardRows, 4);
+  const html = sheetHTML(plays, layout);
+  assert.equal((html.match(/class="cut-card"/g) || []).length, 4);
+  assert.equal((html.match(/aria-label="Play 9: Hook and ladder"/g) || []).length, 4);
+  assert.equal((html.match(/aria-label="Play 12: Dawg swing"/g) || []).length, 4);
+  assert.equal((html.match(/class="sheet-page/g) || []).length, 1);
+});

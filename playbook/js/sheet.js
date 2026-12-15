@@ -45,6 +45,8 @@ export const SHEET_DEFAULT = Object.freeze({
   primary: false, // highlight read number 1
   hot: true, // show HOT tags
   fit: true, // trim the empty field past the deepest route (needs crop)
+  startAt: 1, // the number printed on the first play
+  repeat: false, // wristband cards: print the same card on every cut-out, so one sheet gives a card for each player
   legend: true, // full-page layouts end with a card that names the position letters (never on wristband cards)
   show: 'all',
 });
@@ -90,6 +92,8 @@ export function normLayout(raw = {}) {
     hot: raw.hot === undefined ? d.hot : !!raw.hot,
     fit: raw.fit === undefined ? d.fit : !!raw.fit,
     legend: raw.legend === undefined ? d.legend : !!raw.legend,
+    startAt: Math.round(clamp(num(raw.startAt, d.startAt), 1, 99)),
+    repeat: raw.repeat === undefined ? d.repeat : !!raw.repeat,
     show: ['all', 'off', 'def'].includes(raw.show) ? raw.show : 'all',
   };
 }
@@ -259,11 +263,18 @@ export function sheetHTML(playsIn, layoutIn) {
   if (L.mode === 'cards') {
     const cellStyle = `grid-template-columns:repeat(${g.cols},${g.cellW}in);grid-auto-rows:${g.cellH}in;gap:${CARD_GAP}in;padding:${CARD_PAD}in`;
     const cell = (p, n) => p.legend ? legendCell(L, g.cellW, L.border) : `<div class="cell${L.border ? ' bordered' : ''}" role="group" aria-label="${esc(`Play ${n}: ${p.name || 'Untitled'}`)}">${cellSVG(p, n, L, aspect, g.cellW)}</div>`;
-    for (let i = 0; i < plays.length; i += g.perPage) {
+    const nCards = g.cardCols * g.cardRows;
+    const step = L.repeat ? g.perCard : g.perPage; // repeating: each page is one card design, printed on every cut-out
+    for (let i = 0; i < plays.length; i += step) {
       const cards = [];
-      for (let j = i; j < Math.min(plays.length, i + g.perPage); j += g.perCard) {
-        const inner = plays.slice(j, Math.min(plays.length, j + g.perCard)).map((p, k) => cell(p, j + k + 1)).join('');
-        cards.push(`<div class="cut-card" style="width:${g.cardW}in;height:${g.cardH}in;${cellStyle}">${inner}</div>`);
+      if (L.repeat) {
+        const inner = plays.slice(i, i + g.perCard).map((p, k) => cell(p, L.startAt + i + k)).join('');
+        for (let c = 0; c < nCards; c++) cards.push(`<div class="cut-card" style="width:${g.cardW}in;height:${g.cardH}in;${cellStyle}">${inner}</div>`);
+      } else {
+        for (let j = i; j < Math.min(plays.length, i + g.perPage); j += g.perCard) {
+          const inner = plays.slice(j, Math.min(plays.length, j + g.perCard)).map((p, k) => cell(p, L.startAt + j + k)).join('');
+          cards.push(`<div class="cut-card" style="width:${g.cardW}in;height:${g.cardH}in;${cellStyle}">${inner}</div>`);
+        }
       }
       const style = `width:${L.pageW}in;height:${round(L.pageH - 0.02)}in;padding:${L.margin}in;gap:${L.gap}in;grid-template-columns:repeat(${g.cardCols},${g.cardW}in);grid-auto-rows:${g.cardH}in;justify-content:center;align-content:center`;
       pages.push(`<section class="sheet-page cards" style="${style}">${cards.join('')}</section>`);
@@ -273,7 +284,7 @@ export function sheetHTML(playsIn, layoutIn) {
   for (let i = 0; i < plays.length; i += g.perPage) {
     const cells = plays
       .slice(i, i + g.perPage)
-      .map((p, k) => p.legend ? legendCell(L, g.cellW, L.border) : `<div class="cell${L.border ? ' bordered' : ''}" role="group" aria-label="${esc(`Play ${i + k + 1}: ${p.name || 'Untitled'}`)}">${cellSVG(p, i + k + 1, L, aspect, g.cellW)}</div>`)
+      .map((p, k) => p.legend ? legendCell(L, g.cellW, L.border) : `<div class="cell${L.border ? ' bordered' : ''}" role="group" aria-label="${esc(`Play ${L.startAt + i + k}: ${p.name || 'Untitled'}`)}">${cellSVG(p, L.startAt + i + k, L, aspect, g.cellW)}</div>`)
       .join('');
     // 0.02in shorter than the paper so rounding can never spill onto an extra page
     const style = `width:${L.pageW}in;height:${round(L.pageH - 0.02)}in;padding:${L.margin}in;gap:${L.gap}in;grid-template-columns:repeat(${g.cols},${g.cellW}in);grid-auto-rows:${g.cellH}in`;

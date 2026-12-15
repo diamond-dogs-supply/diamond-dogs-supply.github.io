@@ -318,7 +318,7 @@ export function svgInner(play, opts = {}) {
   let out = drawField(g, th, view, opts.topYard, opts.fillView);
 
   if (opts.title !== false) {
-    out += chip(Math.max(view.x + 0.8, 0.8), Math.max(view.y + 0.8, 0.8), opts.titleText != null ? String(opts.titleText) : play.name || 'Untitled play', 1.5 * (opts.glyph || 1), th, false, Math.max(8, view.w - 15 * (opts.glyph || 1)));
+    out += chip(opts.aspect > 0 ? view.x + 0.8 : Math.max(view.x + 0.8, 0.8), Math.max(view.y + 0.8, 0.8), opts.titleText != null ? String(opts.titleText) : play.name || 'Untitled play', 1.5 * (opts.glyph || 1), th, false, Math.max(8, view.w - 15 * (opts.glyph || 1)));
   }
   if (show !== 'all') {
     out += chip(Math.min(view.x + view.w - 0.8, g.W - 0.8), Math.max(view.y + 0.8, 0.8), show === 'off' ? 'OFFENSE' : 'DEFENSE', 1.0 * (opts.glyph || 1), th, true, 9 * (opts.glyph || 1));

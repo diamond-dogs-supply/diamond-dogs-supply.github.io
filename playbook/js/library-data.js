@@ -317,7 +317,7 @@ export const ENTRIES = [
       ['X', 'pts', { pts: [[0, 10.5], [11, 10.5], [12.4, 6.7]], pitch: 2, order: 1 }],
       ['H', 'pts', { pts: [[0, 3], [-3.5, 7.7], [-16.5, 7.7]], curve: true, order: 2 }],
       ['Q', 'pts', { pts: [[-5.5, 15.5]], dash: true }],
-      ['Y', 'go', { depth: 22 }], ['Z', 'go', { depth: 22 }],
+      ['Y', 'go', { depth: 17 }], ['Z', 'go', { depth: 17 }],
     ],
   },
   {
@@ -464,7 +464,7 @@ export const ENTRIES = [
       ['X', 'pts', { pts: [[3, -5], [7, -9.5], [9.5, -9.5], [27, 14]], pitch: 3 }],
       ['Q', 'pts', { pts: [[2.5, 2], [10, 2.5], [14, 8], [13, 19]] }],
       ['Z', 'slant', { depth: 3, length: 4 }],
-      ['Y', 'go', { depth: 22 }], ['H', 'hitch', { depth: 6 }],
+      ['Y', 'go', { depth: 17 }], ['H', 'hitch', { depth: 6 }],
     ],
   },
   {

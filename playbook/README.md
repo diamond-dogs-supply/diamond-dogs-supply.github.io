@@ -61,7 +61,7 @@ Every defense has a call (a number and a dog breed, like "3 Bulldog") that says 
 | 4 Corgi | Quarters | V |
 | 1 Husky | Man, all six eligibles covered (S on the center), inside leverage | V |
 | 3 Wolves | Cover 3, two rushers from the two-receiver side | V and W |
-| 2 Akita | Cover 2, push and mirror | V pushes, L mirrors |
+| 1 Rottweiler | Man with a free safety (V on the center for the 5 count) | V |
 | 1 Pitbull | Man, safety blitz (V soft over the middle) | S |
 | 4 Shepherd | Goal line lanes (four across) | V |
 
@@ -69,4 +69,4 @@ The number is the coverage family: 1 = man, 2 = two deep, 3 = three deep, 4 = fo
 
 **Defensive philosophy: bend, do not break.** Linebackers (W, M, N, V) cover the middle tight. We give up the flats and short throws to the sideline, and tackle them. Nothing deep, nothing through the middle. In Cover 2 the corners (L, R) start in the flat but bail to the deep outside hole if their man goes vertical. When a corner bails, the linebacker on his side floats to the flat so a dump pass is never open. If the offense beats Cover 2 with a corner route and a flat dump twice, call 4 Corgi. Against trips, N (or W if trips are left) takes the trips flat and S shades toward trips. Cover 3 corners keep outside leverage, man defenders keep inside leverage.
 
-**Corner rush rule.** If a corner (L or R) rushes, the linebacker on that side floats over into the corner's flat, and the middle linebacker slides over to cover the vacated hook. Only Akita sends a corner today.
+**Corner rush rule.** If a corner (L or R) rushes, the linebacker on that side floats over into the corner's flat, and the middle linebacker slides over to cover the vacated hook. No call sends a corner today, so the rule is there for a call you add.

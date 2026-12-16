@@ -511,6 +511,7 @@ export const ENTRIES = [
     id: 'p-d10', num: 10, kind: 'defense', cat: 'Defense', name: '3 Bulldog · Trips',
     short: 'Cover 3 against five receivers: three on the right, two on the left, F in the slot. N takes the trips flat, V holds the far hook for the 5 count.',
     points: [
+      'Everyone starts close to the line (3 to 5 yards off) and drops into his zone on the snap, as the arrows show. That lets you show a blitz look and cuts off the quick throw.',
       'Call 3 BULLDOG TRIPS (or just \'3 Bulldog\' when the offense shows 3x2 with F in the slot). V rushes on the 5 count.',
       'L, S and R take the deep thirds. R is over Z. S shades a step toward trips.',
       'N slides out from the hook to the flat on the trips side. M plays the right hook, W the left hook over Y.',
@@ -521,13 +522,17 @@ export const ENTRIES = [
     beats: ['Trips', 'Cover 3'],
     off: 'empty',
     def: [
-      ['L', -11, 11, 'z-third'], ['S', 2, 13, 'z-third'], ['R', 12, 11, 'z-third'],
-      ['W', -6, 5, 'z-hook', 'Hook', { c: [-6, 8.5], rx: 4.5 }],
-      ['M', 4, 5, 'z-hook', 'Hook', { c: [5, 8.5], rx: 4.5 }],
-      ['N', 10, 5, 'z-flat', 'Flat', { c: [10, 3.5], rx: 3.5 }],
-      ['V', -1, 5],
+      ['L', -11, 4.5, 'z-third', null, { c: [-12, 14] }], ['S', 2, 5, 'z-third', null, { c: [1, 15] }], ['R', 12, 4.5, 'z-third', null, { c: [12, 14] }],
+      ['W', -6, 2.5, 'z-hook', 'Hook', { c: [-6, 8.5], rx: 4.5 }],
+      ['M', 4, 2.5, 'z-hook', 'Hook', { c: [5, 8.5], rx: 4.5 }],
+      ['N', 10, 2.5, 'z-flat', 'Flat', { c: [10, 3.5], rx: 3.5 }],
+      ['V', -1, 2.5],
     ],
-    droutes: [['V', 'pts', { pts: [[-1, -4], [-1, -8.5]], end: 'arrow' }]],
+    droutes: [
+      ['L', 'pts', { pts: [[-1, 7.5]], end: 'arrow' }], ['S', 'pts', { pts: [[-1, 8]], end: 'arrow' }], ['R', 'pts', { pts: [[0, 7.5]], end: 'arrow' }],
+      ['W', 'pts', { pts: [[0, 4.5]], end: 'arrow' }], ['M', 'pts', { pts: [[1, 4.5]], end: 'arrow' }],
+      ['V', 'pts', { pts: [[0, -4], [0, -8.5]], end: 'arrow' }],
+    ],
   },
   {
     id: 'p-d8', num: 2, kind: 'defense', cat: 'Defense', name: '3 Coyote · Disguise',
@@ -600,6 +605,7 @@ export const ENTRIES = [
     id: 'p-d11', num: 11, kind: 'defense', cat: 'Defense', name: '4 Corgi · Trips',
     short: 'Quarters against five receivers: three on the right, two on the left, F in the slot. W takes the trips flat and V holds the far hook for the 5 count.',
     points: [
+      'Everyone starts close to the line (3 to 5 yards off) and drops into his zone on the snap, as the arrows show. V stays on the far hook and then rushes on the 5 count.',
       'Call 4 CORGI TRIPS (or just \'4 Corgi\' when the offense shows 3x2 with F in the slot). V rushes on the 5 count.',
       'L and S take the two left quarters on X and Y. N and R take the two right quarters on Z and the next receiver inside.',
       'W takes the trips flat, on the inside right receiver (F). M plays the middle hook.',
@@ -610,12 +616,15 @@ export const ENTRIES = [
     beats: ['Trips', 'Cover 4'],
     off: 'empty',
     def: [
-      ['L', -13, 11, 'z-quarter'], ['S', -3.5, 12, 'z-quarter'], ['N', 5.5, 12, 'z-quarter'], ['R', 13.5, 11, 'z-quarter'],
-      ['W', 9.5, 5, 'z-flat', 'Flat', { c: [10, 3.5], rx: 3.5 }],
-      ['M', 1.5, 5, 'z-hook', 'Hook', { c: [2, 8.5], rx: 4.5 }],
-      ['V', -7, 5, 'z-hook', 'Hook', { c: [-7, 8.5], rx: 4.5 }],
+      ['L', -13, 4.5, 'z-quarter', null, { c: [-13, 14] }], ['S', -3.5, 5, 'z-quarter', null, { c: [-4, 14] }], ['N', 5.5, 5, 'z-quarter', null, { c: [6, 14] }], ['R', 13.5, 4.5, 'z-quarter', null, { c: [13.5, 14] }],
+      ['W', 9.5, 2.5, 'z-flat', 'Flat', { c: [10, 3.5], rx: 3.5 }],
+      ['M', 1.5, 2.5, 'z-hook', 'Hook', { c: [2, 8.5], rx: 4.5 }],
+      ['V', -7, 2.5, 'z-hook', 'Hook', { c: [-7, 8.5], rx: 4.5 }],
     ],
-    droutes: [['V', 'pts', { pts: [[0, -4], [0, -8.5]], end: 'arrow' }]],
+    droutes: [
+      ['L', 'pts', { pts: [[0, 7.5]], end: 'arrow' }], ['S', 'pts', { pts: [[-0.5, 8]], end: 'arrow' }], ['N', 'pts', { pts: [[0.5, 8]], end: 'arrow' }], ['R', 'pts', { pts: [[0, 7.5]], end: 'arrow' }],
+      ['M', 'pts', { pts: [[0.5, 4.5]], end: 'arrow' }], ['V', 'pts', { pts: [[0, -4], [0, -8.5]], end: 'arrow', dash: true }],
+    ],
   },
   {
     id: 'p-d4', num: 5, kind: 'defense', cat: 'Defense', name: '1 Husky',

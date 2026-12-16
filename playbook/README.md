@@ -51,7 +51,7 @@ Opening `/playbook/?debug` exposes `window.__playbook` for automated browser che
 
 ## Defense calls
 
-Every defense has a call (a number and a dog breed, like "3 Bulldog") that says what coverage it is and who rushes. Every defense is drawn against the offense we see most: three receivers on one side, two on the other and no back (F in the slot). Against trips left, mirror it. Rushers always start in their coverage spot and go on a 5 count, and zone defenders start 3 to 5 yards off the line and drop on the snap. V rushes first on every call except Pitbull, where S is the blitzer.
+Every defense has a call (a number and a dog breed, like "3 Bulldog") that says what coverage it is and who rushes. Every defense is drawn against the offense we see most: three receivers on one side, two on the other and no back (F in the slot). Against trips left, mirror it. Rushers always start in their coverage spot and go on a 5 count, and zone defenders start 3 to 5 yards off the line and drop on the snap. V rushes first on every call except Pitbull (S is the blitzer) and Rottweiler (V is the robber and nobody rushes).
 
 | Call | Coverage | Rusher(s) |
 |---|---|---|
@@ -61,7 +61,7 @@ Every defense has a call (a number and a dog breed, like "3 Bulldog") that says 
 | 4 Corgi | Quarters | V |
 | 1 Husky | Man, all six eligibles covered (S on the center), inside leverage | V |
 | 3 Wolves | Cover 3, two rushers from the two-receiver side | V and W |
-| 1 Rottweiler | Man with a free safety (V on the center for the 5 count) | V |
+| 1 Rottweiler | Man with a free safety and V as a robber in the short middle | none |
 | 1 Pitbull | Man, safety blitz (V soft over the middle) | S |
 | 4 Shepherd | Goal line lanes (four across) | V |
 

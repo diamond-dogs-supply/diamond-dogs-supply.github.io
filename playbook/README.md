@@ -51,7 +51,7 @@ Opening `/playbook/?debug` exposes `window.__playbook` for automated browser che
 
 ## Defense calls
 
-Every defense has a call (a number and a dog breed, like "3 Bulldog") that says what coverage it is and who rushes. Rushers always start in their coverage spot and go on a 5 count. V rushes first on every call except Pitbull, where S is the blitzer.
+Every defense has a call (a number and a dog breed, like "3 Bulldog") that says what coverage it is and who rushes. Every defense is drawn against the offense we see most: three receivers on one side, two on the other and no back (F in the slot). Against trips left, mirror it. Rushers always start in their coverage spot and go on a 5 count, and zone defenders start 3 to 5 yards off the line and drop on the snap. V rushes first on every call except Pitbull, where S is the blitzer.
 
 | Call | Coverage | Rusher(s) |
 |---|---|---|
@@ -59,14 +59,14 @@ Every defense has a call (a number and a dog breed, like "3 Bulldog") that says 
 | 3 Coyote | Looks Cover 2, plays Cover 3 | V |
 | 2 Boxer | Cover 2 | V |
 | 4 Corgi | Quarters | V |
-| 1 Husky | Man, all six eligibles covered (S on the center) | V |
-| 3 Wolves | Cover 3, two edge rushers | V and N |
+| 1 Husky | Man, all six eligibles covered (S on the center), inside leverage | V |
+| 3 Wolves | Cover 3, two rushers from the two-receiver side | V and W |
 | 2 Akita | Cover 2, push and mirror | V pushes, L mirrors |
-| 1 Pitbull | Man, safety blitz (M soft over the middle) | S |
+| 1 Pitbull | Man, safety blitz (V soft over the middle) | S |
 | 4 Shepherd | Goal line lanes (four across) | V |
 
 The number is the coverage family: 1 = man, 2 = two deep, 3 = three deep, 4 = four deep or across. The name says which version and who rushes.
 
-**Defensive philosophy: bend, do not break.** Linebackers (W, M, N, V) cover the middle tight. We give up the flats and short throws to the sideline, and tackle them. Nothing deep, nothing through the middle. In Cover 2 the corners (L, R) start in the flat but bail to the deep outside hole if their man goes vertical, then come back to the flat.
+**Defensive philosophy: bend, do not break.** Linebackers (W, M, N, V) cover the middle tight. We give up the flats and short throws to the sideline, and tackle them. Nothing deep, nothing through the middle. In Cover 2 the corners (L, R) start in the flat but bail to the deep outside hole if their man goes vertical. When a corner bails, the linebacker on his side floats to the flat so a dump pass is never open. If the offense beats Cover 2 with a corner route and a flat dump twice, call 4 Corgi. Against trips, N (or W if trips are left) takes the trips flat and S shades toward trips. Cover 3 corners keep outside leverage, man defenders keep inside leverage.
 
 **Corner rush rule.** If a corner (L or R) rushes, the linebacker on that side floats over into the corner's flat, and the middle linebacker slides over to cover the vacated hook. Only Akita sends a corner today.
